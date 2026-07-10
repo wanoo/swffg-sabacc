@@ -1,0 +1,52 @@
+{
+  "id": "swffg-sabacc",
+  "title": "Sabacc — Star Wars FFG",
+  "description": "Two full Sabacc card games for the Star Wars FFG system: Corellian Spike (62-card deck, spike dice, the 17 official ranked hands, hand & sabacc pots) and Kessel Sabacc (Outlaws style — Blood & Sand decks, Impostors, Sylops, 16 shift tokens). Automated dealing, private hands, credits from character sheets, playable table scenes. Fully bilingual English/French.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "wanoo"
+    }
+  ],
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "starwarsffg",
+        "type": "system",
+        "compatibility": {}
+      }
+    ],
+    "optional": [
+      {
+        "id": "monks-active-tiles",
+        "type": "module"
+      },
+      {
+        "id": "fxmaster",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "url": "https://github.com/wanoo/swffg-sabacc",
+  "manifest": "https://github.com/wanoo/swffg-sabacc/releases/latest/download/module.json",
+  "download": "https://github.com/wanoo/swffg-sabacc/releases/latest/download/swffg-sabacc.zip"
+}

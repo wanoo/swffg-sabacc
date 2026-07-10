@@ -1,0 +1,520 @@
+{
+ "SBWK": {
+  "cards": {
+   "spikeCard": "{sign}{n} of {suit}",
+   "spikeSylop": "Sylop {n}",
+   "suit": {
+    "circle": "Circles",
+    "triangle": "Triangles",
+    "square": "Squares"
+   },
+   "kesselCard": "{fam} {n}",
+   "kesselImpostor": "Impostor ({fam})",
+   "kesselSylop": "Sylop ({fam})",
+   "fam": {
+    "blood": "Blood",
+    "sand": "Sand"
+   },
+   "token": {
+    "jeton-01": {
+     "name": "Major Fraud",
+     "desc": "<p>The Impostor counts as 6 until the next reveal.</p>"
+    },
+    "jeton-02": {
+     "name": "Direct Transaction",
+     "desc": "<p>Swap your hand with a player of your choice.</p>"
+    },
+    "jeton-03": {
+     "name": "Embargo",
+     "desc": "<p>The next player must stand this turn.</p>"
+    },
+    "jeton-04": {
+     "name": "Prime Sabacc",
+     "desc": "<p>Roll 2 dice: one of the values becomes the best sabacc until the reveal.</p>"
+    },
+    "jeton-05": {
+     "name": "Cooked Books",
+     "desc": "<p>Rankings are reversed until the reveal (the pair of 6s becomes the best hand).</p>"
+    },
+    "jeton-06": {
+     "name": "Devaluation",
+     "desc": "<p>The Sylop counts as 0 until the reveal (it only pairs with another Sylop).</p>"
+    },
+    "jeton-07": {
+     "name": "Immunity",
+     "desc": "<p>Shift tokens cannot target you until the reveal.</p>"
+    },
+    "jeton-08": {
+     "name": "Exhaustion",
+     "desc": "<p>Choose a player: they discard their hand and draw a new one.</p>"
+    },
+    "jeton-09": {
+     "name": "Free Draw",
+     "desc": "<p>Draw a card without paying a chip this turn.</p>"
+    },
+    "jeton-10": {
+     "name": "Refund",
+     "desc": "<p>Take back 2 chips invested this round.</p>"
+    },
+    "jeton-11": {
+     "name": "Major Refund",
+     "desc": "<p>Take back 3 chips invested this round.</p>"
+    },
+    "jeton-12": {
+     "name": "Embezzlement",
+     "desc": "<p>Take 1 chip from every other player.</p>"
+    },
+    "jeton-13": {
+     "name": "General Tax",
+     "desc": "<p>Every other player pays 1 chip.</p>"
+    },
+    "jeton-14": {
+     "name": "Targeted Tax",
+     "desc": "<p>A player of your choice pays 2 chips.</p>"
+    },
+    "jeton-15": {
+     "name": "General Audit",
+     "desc": "<p>Every player who stays pays 2 chips.</p>"
+    },
+    "jeton-16": {
+     "name": "Targeted Audit",
+     "desc": "<p>A player who stays pays 3 chips.</p>"
+    }
+   }
+  },
+  "settings": {
+   "install": {
+    "name": "Module content",
+    "label": "Install / reinstall content",
+    "hint": "Creates the Sabacc macros, card decks, rules journals, playlist and scenes in this world (in the world's language)."
+   }
+  },
+  "install": {
+   "title": "Sabacc & Workshops — Setup",
+   "prompt": "Install the module content (macros, Sabacc decks, rules journals, scenes) into this world?",
+   "promptHint": "You can reinstall at any time from Configure Settings → Sabacc & Workshops.",
+   "yes": "Install",
+   "later": "Later",
+   "gmOnly": "Only the GM can install the content.",
+   "done": "Sabacc & Workshops: {n} items installed."
+  },
+  "folders": {
+   "sabacc": "🎰 Sabacc",
+   "spike": "🎴 Corellian Spike",
+   "kessel": "🎲 Kessel Sabacc",
+   "cards": "🎰 Sabacc — Cards",
+   "journal": "🎰 Sabacc & Workshops"
+  },
+  "macros": {
+   "sabacc-lobby": "🎰 Sabacc — Start a Game",
+   "croupier": "🎩 Sabacc — The Dealer",
+   "spike-new-round": "🎴 Sabacc — New Round",
+   "spike-my-hand": "🃏 Sabacc — My Hand",
+   "spike-dice": "🎲 Sabacc — Spike Dice",
+   "spike-reveal": "🏆 Sabacc — Reveal",
+   "spike-pots": "💰 Sabacc — Pots",
+   "kessel-new-game": "🎲 Kessel — New Game",
+   "kessel-my-hand": "🃏 Kessel — My Hand",
+   "kessel-tokens-pot": "💰 Kessel — Chips & Pot",
+   "kessel-reveal": "🎯 Kessel — Reveal"
+  },
+  "stacks": {
+   "spike-deck": "Sabacc — Deck (Corellian Spike)",
+   "spike-discard": "Sabacc — Discard",
+   "spike-hand": "Sabacc — {name}'s Hand",
+   "kessel-deck-sang": "Kessel — Blood Deck",
+   "kessel-deck-sable": "Kessel — Sand Deck",
+   "kessel-discard-sang": "Kessel — Blood Discard",
+   "kessel-discard-sable": "Kessel — Sand Discard",
+   "kessel-tokens": "Kessel — Shift Tokens",
+   "kessel-tokens-played": "Kessel — Played Tokens",
+   "kessel-hand": "Kessel — {name}'s Hand"
+  },
+  "journals": {
+   "rules-spike": "🎴 Sabacc — Rules (Corellian Spike)",
+   "rules-kessel": "🎲 Kessel Sabacc — Rules",
+   "hands-spike": "📖 Sabacc — Hand Rankings & Odds"
+  },
+  "playlist": {
+   "name": "🎰 Sabacc Ambience",
+   "track": "Cantina — gaming table"
+  },
+  "scenes": {
+   "scene-spike": "🎴 Sabacc Table",
+   "scene-kessel": "🎲 Kessel Sabacc Table"
+  },
+  "common": {
+   "cancel": "Cancel",
+   "close": "Close",
+   "yes": "Yes",
+   "no": "No",
+   "assignCharacter": "Assign yourself a character (right-click the actor → Assign) or select your token.",
+   "gmOnly": "GM only."
+  },
+  "croupier": {
+   "title": "🎩 Sabacc — The Dealer (GM)",
+   "alias": "🎩 Dealer",
+   "noTable": "No sabacc table found.",
+   "section": {
+    "kessel": "🎲 Kessel Sabacc",
+    "spike": "🎴 Corellian Spike"
+   },
+   "prev": {
+    "pure": "💛 PURE SABACC",
+    "imp": "🎲 Impostor (dice)",
+    "sylopPair": "⭐ pair of {n}s (Sylop)",
+    "pair": "⭐ SABACC pair of {n}s",
+    "value": "value {n}",
+    "sabaccN": "⭐ SABACC ({n}c)",
+    "sum": "{sum} ({n}c)"
+   },
+   "confirm": "🎩 Confirm",
+   "rig": {
+    "title": "{name}'s next draw",
+    "titleFam": "{name}'s next {fam} draw",
+    "done": "🎩 <b>{name}</b>'s next draw rigged → <b>{card}</b>.",
+    "doneFam": "🎩 <b>{name}</b>'s next <b>{fam}</b> draw rigged → <b>{card}</b>.",
+    "pickFamTitle": "Rig {name}'s draw",
+    "pickFam": "<p>Which family?</p>"
+   },
+   "swap": {
+    "removeTitle": "Remove which card from {name}?",
+    "next": "Next",
+    "replaceTitle": "Replace it with…",
+    "toDeck": "to the deck",
+    "toDiscard": "to the discard pile",
+    "done": "🎩 <b>{name}</b>: {old} replaced with <b>{new}</b> (old one {where})."
+   },
+   "empty": "empty",
+   "btn": {
+    "rig": "🎯 Rig",
+    "swap": "🔄 Swap"
+   },
+   "hint": "A rigged draw is undetectable (normal message). Manipulations are logged as GM whispers."
+  },
+  "kessel": {
+   "alias": "Kessel Sabacc",
+   "err": {
+    "noTable": "Kessel Sabacc table not found."
+   },
+   "newGame": {
+    "title": "🎲 Kessel Sabacc — New game / new deal",
+    "players": "Players at the table:",
+    "npcPlaceholder": "NPC name (e.g. Lando)",
+    "addNpc": "+ NPC 🤖",
+    "deleteNpc": "Remove this NPC",
+    "startChips": "Starting chips",
+    "buyin": "Buy-in (credits/player)",
+    "debit": "💳 <b>Deduct the buy-in from character sheets</b> (PCs with an assigned character)",
+    "keep": "Next round: <b>keep the chips</b> (cards only, no buy-in)",
+    "hint": "1 Blood + 1 Sand + 3 shift tokens each. The last player with chips wins the pot (credited to their sheet).",
+    "deal": "Deal",
+    "needTwo": "You need at least 2 players.",
+    "debited": "Buy-in deducted: {names}. ",
+    "manual": "To collect by hand: {names}. ",
+    "broke": "Insufficient credits: {names}!",
+    "brokeEntry": "{name} ({n} cr!)",
+    "chat": {
+     "titleNew": "🎲 Kessel Sabacc — new game!",
+     "titleDeal": "🎲 Kessel Sabacc — new deal!",
+     "lineKeep": "<b>{names}</b>.",
+     "line": "<b>{names}</b> — {chips} chips each · pot of <b>{pot} credits</b>.",
+     "rules": "Hand = 1 Blood + 1 Sand. Goal: the lowest <b>pair</b>. On your turn: 🃏 My Hand → (token?) then Draw or Stand. After 3 rounds: 🎯 Reveal."
+    },
+    "npcNameWarn": "Give the NPC a name.",
+    "npcJoined": "🤖 {name} joins the table."
+   },
+   "myHand": {
+    "pickHandTitle": "🎩 Which hand are you playing?",
+    "pickHandHint": "Absent PCs or NPCs: the GM plays their hands.",
+    "noHand": "No Kessel hand for you.",
+    "prev": {
+     "incomplete": "Incomplete hand",
+     "pure": "💛 PURE SABACC — unbeatable!",
+     "sylopImp": "⭐ Sylop + Impostor — guaranteed pair (value from the dice)",
+     "twoImp": "🎲 Two Impostors — it all comes down to the dice!",
+     "impPlus": "🎲 Impostor + {n} — pair if the die shows {n}, otherwise value |die − {n}|",
+     "sylopPair": "⭐ Sylop Sabacc — pair of {n}s!",
+     "pair": "⭐ SABACC — pair of {n}s!",
+     "value": "{a} / {b} → hand value <b>{v}</b> (tax if you lose)"
+    },
+    "card": {
+     "sylop": "{fam} Sylop — copies the other card",
+     "impostor": "{fam} Impostor — value from the dice"
+    },
+    "keepTitle": "Which {fam} card do you keep?",
+    "keepBtn": "Keep {name}",
+    "chat": {
+     "discard": "⬇️ <b>{name}</b> discards <b>{card}</b>.",
+     "draw": "🃏 <b>{name}</b> draws a <b>{fam}</b> card.",
+     "drawFree": "🃏 <b>{name}</b> draws a <b>{fam}</b> card (free).",
+     "take": "🃏 <b>{name}</b> takes <b>{card}</b> from the discard pile.",
+     "takeFree": "🃏 <b>{name}</b> takes <b>{card}</b> from the discard pile (free).",
+     "immuneTax": "🛡️ <b>{name}</b> is immune — {label} has no effect on them.",
+     "taxed": "💸 <b>{name}</b> is taxed <b>{n}</b> chip(s) ({label}).",
+     "played": "⚡ <b>{name}</b> plays <b>{token}</b>",
+     "standEmbargo": "🚫 <b>{name}</b> suffers the embargo and stands.",
+     "stand": "✋ <b>{name}</b> stands."
+    },
+    "warn": {
+     "embargoDraw": "🚫 Embargo! You must stand this turn.",
+     "embargo": "🚫 Embargo! You must stand.",
+     "noChips": "No chips left! You can only Stand.",
+     "deckEmpty": "Deck exhausted.",
+     "discardEmpty": "Discard pile is empty.",
+     "noTokens": "No shift tokens left."
+    },
+    "draw": {
+     "title": "Draw (1 chip)",
+     "discards": "Discards: Blood → <b>{blood}</b> · Sand → <b>{sand}</b>",
+     "deckBlood": "Draw Blood",
+     "discardBlood": "Blood discard",
+     "deckSand": "Draw Sand",
+     "discardSand": "Sand discard"
+    },
+    "back": "Back",
+    "confirm": "Confirm",
+    "noTarget": "No possible target.",
+    "tok": {
+     "freeDraw": "Next draw is free.",
+     "refund": "Takes back {n} chip(s).",
+     "immune": "Protected from tokens until the reveal.",
+     "fraud": "Impostors will count as 6 at the reveal.",
+     "deval": "Sylops will count as 0 at the reveal.",
+     "cook": "Rankings reversed at the reveal!",
+     "primeFlavor": "🎲 Prime Sabacc — {name}",
+     "primeTitle": "Prime Sabacc",
+     "primePick": "Choose the new best sabacc:",
+     "primeNote": "The pair of <b>{n}</b>s becomes the best sabacc!",
+     "embargoTitle": "Embargo — which player must stand?",
+     "immuneNote": "🛡️ {name} is immune — no effect.",
+     "embargoNote": "{name} must stand on their next turn.",
+     "taxTitle": "Targeted Tax — who pays 2 chips?",
+     "auditAllTitle": "General Audit — which players are standing?",
+     "auditOneTitle": "Targeted Audit — which standing player pays 3?",
+     "embezzleImmune": "🛡️ <b>{name}</b> is immune to Embezzlement.",
+     "embezzleNote": "Embezzles <b>{n}</b> chip(s)!",
+     "pickPlayerTitle": "{token} — choose a player",
+     "exhaustNote": "{name} discards their hand and redraws.",
+     "swapNote": "{a} and {b} swap hands!",
+     "pendingNote": "{token} on <b>{name}</b> — <i>the GM applies it via 💰 Chips &amp; Pot</i>.",
+     "manualNote": "<i>Effect to resolve at the table.</i>",
+     "title": "Play a shift token",
+     "play": "Play"
+    },
+    "title": "🃏 Kessel — {name}'s Hand",
+    "embargoBanner": "🚫 EMBARGO — you must stand this turn!",
+    "emptyHand": "<i>Empty hand</i>",
+    "none": "none",
+    "mod": {
+     "fraud": "Fraud (Imp.=6)",
+     "deval": "Devaluation (Sylop=0)",
+     "cook": "Reversed rankings",
+     "prime": "Best sabacc = {n}",
+     "immune": "🛡️ Immune"
+    },
+    "stats": "💰 Chips: <b>{chips}</b> · Invested: {invested}",
+    "freeReady": "· 🎫 free draw ready",
+    "shiftLabel": "Shift:",
+    "activeMods": "⚡ Active: {mods}",
+    "turnHint": "Your turn = (shift token?) then <b>Draw</b> (1 chip) or <b>Stand</b>.",
+    "btn": {
+     "draw": "Draw",
+     "token": "Token",
+     "stand": "Stand"
+    }
+   },
+   "pot": {
+    "title": "💰 Kessel — Chips & Pot",
+    "potLine": "🏆 Pot: <b>{n} credits</b>",
+    "edit": "edit",
+    "editTitle": "Pot",
+    "invested": "invested {n}",
+    "pending": "⏳ <b>{type}</b> from {by} on <b>{tgt}</b>",
+    "apply": "Apply",
+    "hint": "Taxes, audits, embezzlements and refunds are automatic.",
+    "hintGm": "± for manual corrections.",
+    "chat": {
+     "applyExhaust": "⚡ GM applies <b>Exhaustion</b>: <b>{name}</b> discards and redraws.",
+     "applySwap": "⚡ GM applies <b>Direct Transaction</b>: <b>{a}</b> and <b>{b}</b> swap hands.",
+     "adjust": "💰 GM: <b>{name}</b>'s chips → {n}.",
+     "potSet": "🏆 The pot is now <b>{n} credits</b>."
+    }
+   },
+   "reveal": {
+    "title": "🎯 Reveal",
+    "pendingWarn": "<b>⏳ {n} pending effect(s)</b> (💰 Chips &amp; Pot) — apply them first or ignore.",
+    "modsDetected": "Detected modifiers (set by played tokens):",
+    "optFraud": "Major Fraud (Impostors = 6, no dice)",
+    "optDeval": "Devaluation (Sylop = 0)",
+    "optCook": "Cooked Books (reversed rankings)",
+    "optPrime": "Prime Sabacc — value:",
+    "go": "Reveal!",
+    "chat": {
+     "impFraud": "🎲 <b>{name}</b>'s Impostor: <b>6</b> (Major Fraud).",
+     "impResult": "🎲 <b>{name}</b>'s Impostor → <b>{n}</b> (dice: {d1}/{d2}).",
+     "title": "🎯 Reveal!",
+     "tie": "Tie — <b>{names}</b> take back their stakes.",
+     "win": "<b>{name}</b> wins the round ({label}).",
+     "gameWin": "👑 <b>{name}</b> wins the game and the pot of <b>{pot} credits</b>!",
+     "credited": "💳 Credited to <b>{name}</b>'s sheet ({from} → {to}).",
+     "manualPay": "💰 To pay out by hand (no linked sheet).",
+     "nextRound": "Next round: 🎲 New game with \"keep the chips\" checked."
+    },
+    "impFlavor": "🎲 Impostor dice — {name}",
+    "impTitle": "{name}'s Impostor",
+    "impPick": "{name} chooses the value of their Impostor:",
+    "lab": {
+     "pure": "💛 PURE SABACC",
+     "sylopDeval": "Devalued Sylop — value {n}",
+     "sylopPair": "⭐ Sylop Sabacc — pair of {n}s",
+     "pair": "⭐ SABACC — pair of {n}s",
+     "value": "value {v} ({a}/{b})"
+    },
+    "noHands": "No complete hand.",
+    "rowWin": "takes back {n}",
+    "rowTax": "tax {n}",
+    "eliminated": "ELIMINATED"
+   }
+  },
+  "hands": {
+   "fullSabacc": "Full Sabacc",
+   "fleet": "Fleet",
+   "rhylet": "Rhylet",
+   "wildRhylet": "Wild Rhylet",
+   "geeWhiz": "Gee Whiz",
+   "fullStraight": "Full Straight",
+   "sylopStraightKhyron": "Sylop Straight Khyron",
+   "fiveCardSquad": "Five Card Squad",
+   "squadron": "Squadron",
+   "sylopRuleOfTwo": "Sylop Rule of Two",
+   "banthasWild": "Banthas Wild",
+   "pureSabacc": "Pure Sabacc",
+   "straightKhyron": "Straight Khyron",
+   "idiotsRule": "Idiot's Rule",
+   "ruleOfTwo": "Rule of Two",
+   "yeeHaa": "Yee-Haa",
+   "pair": "Pair",
+   "sabacc": "Sabacc",
+   "nulrhek": "Nulrhek"
+  },
+  "spike": {
+   "chat": {
+    "alias": "Sabacc Table",
+    "draw": "🃏 <b>{name}</b> draws a card.",
+    "swap": "🔄 <b>{name}</b> swaps a card and takes <b>{card}</b> from the discard pile.",
+    "discard": "⬇️ <b>{name}</b> discards <b>{card}</b>.",
+    "stand": "✋ <b>{name}</b> stands.",
+    "junk": "🗑️ <b>{name}</b> junks their hand and folds!"
+   },
+   "warn": {
+    "noTable": "Sabacc table not found (deck/discard)."
+   },
+   "card": {
+    "sylop": "Sylop (0)",
+    "sylopShort": "Sylop(0)",
+    "value": "Value {v}"
+   },
+   "hand": {
+    "pureSabacc": "💛 PURE SABACC (pair of Sylops)",
+    "sabaccZero": "⭐ SABACC (zero)",
+    "total": "Total {sum}"
+   },
+   "lobby": {
+    "gmOnly": "GM only — ask them to start the game!",
+    "title": "🎰 Start a Game of Sabacc",
+    "kesselTitle": "🎲 Kessel Sabacc",
+    "kesselSub": "(Star Wars Outlaws)",
+    "kesselDesc": "2-card hand (Blood+Sand), pairs, shift tokens, Imperial tax. Bets in credits, last one standing takes the pot. 2-4 players.",
+    "spikeTitle": "🎴 Corellian Spike",
+    "spikeSub": "(Solo)",
+    "spikeDesc": "Sum closest to zero, 3 turns, Spike dice (doubles = everyone tosses their hand). Free betting via 💰 Pots. 2-8 players.",
+    "flow": "<b>How it works:</b> ① Select PCs/NPCs (+ buy-in for Kessel) ② on their turn, each player opens <b>🃏 My Hand</b> ③ GM: 🎲 dice / 🎯 reveal ④ the 🎩 Dealer sees and rigs everything, at any time. Bets are debited from character sheets when a character is assigned.",
+    "btnKessel": "🎲 Kessel",
+    "btnSpike": "🎴 Spike"
+   },
+   "newRound": {
+    "players": "<b>Players this round</b> (2 cards each):",
+    "npcPlaceholder": "NPC name (e.g. Lando)",
+    "addNpc": "+ NPC 🤖",
+    "buyin": "Round buy-in (credits/player)",
+    "debit": "💳 <b>Debit the buy-in from sheets</b> → round pot",
+    "hint": "Recalls all cards, shuffles, then deals. A round is played over 3 turns; after each turn, roll the <b>Spike dice</b>.",
+    "deal": "Shuffle + deal",
+    "noPlayers": "No player selected.",
+    "potLine": "💳 Round pot: <b>{n} cr</b>.",
+    "debited": "Debited: {names}.",
+    "manual": "By hand: {names}.",
+    "broke": "Broke: {names}!",
+    "brokeEntry": "{name} ({n} cr!)",
+    "potManual": "💰 Round pot: <b>{n} cr</b> (collect by hand).",
+    "chatTitle": "🎴 New Round of Sabacc",
+    "dealt": "2 cards dealt to: <b>{names}</b>.",
+    "goal": "<b>Goal:</b> total closest to <b>zero</b>. On your turn: <b>Draw</b> (then discard if you wish), <b>Swap</b> with the top of the discard pile, <b>Stand</b>, or <b>Junk</b> your hand. 3 turns, then the Reveal.",
+    "npcNoName": "Give the NPC a name.",
+    "npcName": "{name} (NPC)",
+    "npcJoined": "🤖 {name} joins the table."
+   },
+   "myHand": {
+    "pickTitle": "🎩 Which hand are you playing?",
+    "pickHint": "Absent PCs or NPCs: the GM plays their hands.",
+    "noHand": "No Sabacc hand for you — ask the GM.",
+    "title": "🃏 Sabacc — {name}'s Hand",
+    "empty": "Empty hand.",
+    "nCardsOne": "({n} card)",
+    "nCardsMany": "({n} cards)",
+    "topDiscard": "Top of the discard pile: <b>{card}</b>",
+    "hint": "One turn = <b>one</b> action: Draw (± discard afterwards), Swap, Stand or Junk. Tick a card to Swap/Discard.",
+    "draw": "Draw",
+    "swap": "Swap",
+    "discard": "Discard",
+    "stand": "Stand",
+    "junk": "Junk",
+    "deckEmpty": "Deck exhausted — the GM must start a New Round.",
+    "pickCardSwap": "Tick the card you want to give first.",
+    "discardEmpty": "The discard pile is empty.",
+    "pickCard": "Tick a card first."
+   },
+   "dice": {
+    "flavor": "🎲 Spike dice — end of turn",
+    "spikeTitle": "⚡ SPIKE! Double {n}s!",
+    "spikeBody": "All hands are tossed and replaced with the same number of cards:",
+    "noDouble": "🎲 <b>{a} / {b}</b> — no doubles, the round goes on."
+   },
+   "reveal": {
+    "noHands": "No hands in play.",
+    "sabaccZero": "Sabacc (sum 0)",
+    "key": "key {k}",
+    "payManual": "(pay {name} by hand)",
+    "potRound": "💰 <b>{name}</b> wins the round pot.",
+    "potSabacc": "💛 Sabacc! The Sabacc pot is claimed!",
+    "potSplit": "💰 Round pot split between {names} (sudden death: blind draw).",
+    "title": "🏆 Reveal!",
+    "tie": "Dead tie between <b>{names}</b> — <b>sudden death</b>: everyone draws 1 card blind, closest to zero wins.",
+    "wins": "<b>{name}</b> wins with <b>{hand}</b>.",
+    "footer": "Ranking: ranked Sabacc (rank then key) &gt; Sabacc &gt; Nulrhek (closest to 0, positive wins). Tiebreakers: card count, ∑|cards|, highest |card|, highest positive, matching suit. See 📖 \"Sabacc Hand Rankings\"."
+   },
+   "pots": {
+    "cashOnly": "(pay in cash)",
+    "insufficient": "Not enough credits ({n})!",
+    "sheet": "💳 (sheet: {from} → {to})",
+    "whoWins": "Who wins {pot}?",
+    "roundPotName": "the round pot",
+    "sabaccPotName": "the Sabacc pot",
+    "payManual": "(pay by hand)",
+    "roundPot": "ROUND POT",
+    "sabaccPot": "SABACC POT",
+    "credits": "credits",
+    "hint": "Betting feeds the round pot. The Sabacc pot grows every round (ante) and is only won on a Sabacc (zero).",
+    "bet": "Bet {n}",
+    "ante": "Sabacc ante +10",
+    "payRound": "Pay round pot",
+    "paySabacc": "Pay Sabacc pot",
+    "chatBet": "💰 <b>{name}</b> bets {n} cr (round pot: {total}).",
+    "chatAnte": "💛 <b>{name}</b> feeds the Sabacc pot (+{n} → {total}).",
+    "chatPayRound": "🏆 The round pot (<b>{n} cr</b>) goes to {to}.",
+    "chatPaySabacc": "💛 The Sabacc pot (<b>{n} cr</b>) goes to {to}!"
+   }
+  }
+ }
+}

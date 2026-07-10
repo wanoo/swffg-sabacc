@@ -1,0 +1,520 @@
+{
+ "SBWK": {
+  "cards": {
+   "spikeCard": "{sign}{n} de {suit}",
+   "spikeSylop": "Sylop {n}",
+   "suit": {
+    "circle": "Cercle",
+    "triangle": "Triangle",
+    "square": "Carré"
+   },
+   "kesselCard": "{fam} {n}",
+   "kesselImpostor": "Imposteur ({fam})",
+   "kesselSylop": "Sylop ({fam})",
+   "fam": {
+    "blood": "Sang",
+    "sand": "Sable"
+   },
+   "token": {
+    "jeton-01": {
+     "name": "Fraude majeure",
+     "desc": "<p>L'Imposteur vaut 6 jusqu'à la prochaine révélation.</p>"
+    },
+    "jeton-02": {
+     "name": "Transaction directe",
+     "desc": "<p>Échange ta main avec celle d'un joueur de ton choix.</p>"
+    },
+    "jeton-03": {
+     "name": "Embargo",
+     "desc": "<p>Le joueur suivant doit rester ce tour.</p>"
+    },
+    "jeton-04": {
+     "name": "Sabacc premier",
+     "desc": "<p>Lance 2 dés : l'une des valeurs devient le meilleur sabacc jusqu'à la révélation.</p>"
+    },
+    "jeton-05": {
+     "name": "Comptes truqués",
+     "desc": "<p>Classement inversé jusqu'à la révélation (la paire de 6 devient la meilleure).</p>"
+    },
+    "jeton-06": {
+     "name": "Dévaluation",
+     "desc": "<p>Le Sylop vaut 0 jusqu'à la révélation (il ne fait plus la paire qu'avec un autre Sylop).</p>"
+    },
+    "jeton-07": {
+     "name": "Immunité",
+     "desc": "<p>Les jetons de décalage ne peuvent pas te viser jusqu'à la révélation.</p>"
+    },
+    "jeton-08": {
+     "name": "Épuisement",
+     "desc": "<p>Choisis un joueur : il défausse sa main et en repioche une nouvelle.</p>"
+    },
+    "jeton-09": {
+     "name": "Pioche gratuite",
+     "desc": "<p>Pioche une carte sans payer de jeton ce tour.</p>"
+    },
+    "jeton-10": {
+     "name": "Remboursement",
+     "desc": "<p>Récupère 2 jetons investis ce round.</p>"
+    },
+    "jeton-11": {
+     "name": "Remboursement majoré",
+     "desc": "<p>Récupère 3 jetons investis ce round.</p>"
+    },
+    "jeton-12": {
+     "name": "Détournement",
+     "desc": "<p>Prends 1 jeton à chaque autre joueur.</p>"
+    },
+    "jeton-13": {
+     "name": "Taxe générale",
+     "desc": "<p>Chaque autre joueur paie 1 jeton.</p>"
+    },
+    "jeton-14": {
+     "name": "Taxe ciblée",
+     "desc": "<p>Un joueur de ton choix paie 2 jetons.</p>"
+    },
+    "jeton-15": {
+     "name": "Audit général",
+     "desc": "<p>Chaque joueur qui reste paie 2 jetons.</p>"
+    },
+    "jeton-16": {
+     "name": "Audit ciblé",
+     "desc": "<p>Un joueur qui reste paie 3 jetons.</p>"
+    }
+   }
+  },
+  "settings": {
+   "install": {
+    "name": "Contenu du module",
+    "label": "Installer / réinstaller le contenu",
+    "hint": "Crée les macros, paquets de cartes, journaux de règles, playlist et scènes de Sabacc dans ce monde (dans la langue du monde)."
+   }
+  },
+  "install": {
+   "title": "Sabacc & Ateliers — Installation",
+   "prompt": "Installer le contenu du module (macros, paquets de Sabacc, journaux de règles, scènes) dans ce monde ?",
+   "promptHint": "Réinstallable à tout moment via Configuration des options → Sabacc & Workshops.",
+   "yes": "Installer",
+   "later": "Plus tard",
+   "gmOnly": "Seul le MJ peut installer le contenu.",
+   "done": "Sabacc & Ateliers : {n} éléments installés."
+  },
+  "folders": {
+   "sabacc": "🎰 Sabacc",
+   "spike": "🎴 Spike de Corellia",
+   "kessel": "🎲 Kessel Sabacc",
+   "cards": "🎰 Sabacc — Cartes",
+   "journal": "🎰 Sabacc & Ateliers"
+  },
+  "macros": {
+   "sabacc-lobby": "🎰 Sabacc — Lancer une partie",
+   "croupier": "🎩 Sabacc — Le Croupier",
+   "spike-new-round": "🎴 Sabacc — Nouvelle manche",
+   "spike-my-hand": "🃏 Sabacc — Ma main",
+   "spike-dice": "🎲 Sabacc — Dés de Spike",
+   "spike-reveal": "🏆 Sabacc — Révélation",
+   "spike-pots": "💰 Sabacc — Pots",
+   "kessel-new-game": "🎲 Kessel — Nouvelle partie",
+   "kessel-my-hand": "🃏 Kessel — Ma main",
+   "kessel-tokens-pot": "💰 Kessel — Jetons & Pot",
+   "kessel-reveal": "🎯 Kessel — Révélation"
+  },
+  "stacks": {
+   "spike-deck": "Sabacc — Paquet (Spike de Corellia)",
+   "spike-discard": "Sabacc — Défausse",
+   "spike-hand": "Sabacc — Main de {name}",
+   "kessel-deck-sang": "Kessel — Paquet de Sang",
+   "kessel-deck-sable": "Kessel — Paquet de Sable",
+   "kessel-discard-sang": "Kessel — Défausse Sang",
+   "kessel-discard-sable": "Kessel — Défausse Sable",
+   "kessel-tokens": "Kessel — Jetons de décalage",
+   "kessel-tokens-played": "Kessel — Jetons joués",
+   "kessel-hand": "Kessel — Main de {name}"
+  },
+  "journals": {
+   "rules-spike": "🎴 Sabacc — Règles (Spike de Corellia)",
+   "rules-kessel": "🎲 Kessel Sabacc — Règles",
+   "hands-spike": "📖 Sabacc — Mains classées & cotes"
+  },
+  "playlist": {
+   "name": "🎰 Ambiance Sabacc",
+   "track": "Cantina — table de jeu"
+  },
+  "scenes": {
+   "scene-spike": "🎴 Table de Sabacc",
+   "scene-kessel": "🎲 Table de Kessel Sabacc"
+  },
+  "common": {
+   "cancel": "Annuler",
+   "close": "Fermer",
+   "yes": "Oui",
+   "no": "Non",
+   "assignCharacter": "Assigne-toi un personnage (clic droit sur l'acteur → Assigner) ou sélectionne ton token.",
+   "gmOnly": "Réservé au MJ."
+  },
+  "croupier": {
+   "title": "🎩 Sabacc — Le Croupier (MJ)",
+   "alias": "🎩 Croupier",
+   "noTable": "Aucune table de sabacc trouvée.",
+   "section": {
+    "kessel": "🎲 Kessel Sabacc",
+    "spike": "🎴 Spike de Corellia"
+   },
+   "prev": {
+    "pure": "💛 SABACC PUR",
+    "imp": "🎲 Imposteur (dés)",
+    "sylopPair": "⭐ paire de {n} (Sylop)",
+    "pair": "⭐ SABACC paire de {n}",
+    "value": "valeur {n}",
+    "sabaccN": "⭐ SABACC ({n}c)",
+    "sum": "{sum} ({n}c)"
+   },
+   "confirm": "🎩 Valider",
+   "rig": {
+    "title": "Prochaine pioche de {name}",
+    "titleFam": "Prochaine pioche {fam} de {name}",
+    "done": "🎩 Prochaine pioche de <b>{name}</b> truquée → <b>{card}</b>.",
+    "doneFam": "🎩 Prochaine pioche <b>{fam}</b> de <b>{name}</b> truquée → <b>{card}</b>.",
+    "pickFamTitle": "Truquer la pioche de {name}",
+    "pickFam": "<p>Quelle famille ?</p>"
+   },
+   "swap": {
+    "removeTitle": "Retirer quelle carte de {name} ?",
+    "next": "Suivant",
+    "replaceTitle": "La remplacer par…",
+    "toDeck": "au paquet",
+    "toDiscard": "à la défausse",
+    "done": "🎩 <b>{name}</b> : {old} remplacée par <b>{new}</b> (ancienne {where})."
+   },
+   "empty": "vide",
+   "btn": {
+    "rig": "🎯 Truquer",
+    "swap": "🔄 Changer"
+   },
+   "hint": "Pioche truquée = indétectable (message normal). Manipulations tracées en murmure MJ."
+  },
+  "kessel": {
+   "alias": "Kessel Sabacc",
+   "err": {
+    "noTable": "Table de Kessel Sabacc introuvable."
+   },
+   "newGame": {
+    "title": "🎲 Kessel Sabacc — Nouvelle partie / donne",
+    "players": "Joueurs de la partie :",
+    "npcPlaceholder": "Nom du PNJ (ex: Lando)",
+    "addNpc": "+ PNJ 🤖",
+    "deleteNpc": "Supprimer ce PNJ",
+    "startChips": "Jetons de départ",
+    "buyin": "Mise (crédits/joueur)",
+    "debit": "💳 <b>Débiter la mise des fiches de perso</b> (PJ avec personnage assigné)",
+    "keep": "Round suivant : <b>conserver les jetons</b> (cartes seulement, pas de mise)",
+    "hint": "1 Sang + 1 Sable + 3 jetons de décalage chacun. Le dernier joueur avec des jetons remporte le pot (crédité sur sa fiche).",
+    "deal": "Distribuer",
+    "needTwo": "Il faut au moins 2 joueurs.",
+    "debited": "Mise débitée : {names}. ",
+    "manual": "À encaisser à la main : {names}. ",
+    "broke": "Crédits insuffisants : {names} !",
+    "brokeEntry": "{name} ({n} cr !)",
+    "chat": {
+     "titleNew": "🎲 Kessel Sabacc — nouvelle partie !",
+     "titleDeal": "🎲 Kessel Sabacc — nouvelle donne !",
+     "lineKeep": "<b>{names}</b>.",
+     "line": "<b>{names}</b> — {chips} jetons chacun · pot de <b>{pot} crédits</b>.",
+     "rules": "Main = 1 Sang + 1 Sable. But : la <b>paire</b> la plus basse. Chacun son tour : 🃏 Ma main → (jeton ?) puis Piocher ou Rester. Après 3 tours : 🎯 Révélation."
+    },
+    "npcNameWarn": "Donne un nom au PNJ.",
+    "npcJoined": "🤖 {name} rejoint la table."
+   },
+   "myHand": {
+    "pickHandTitle": "🎩 Quelle main joues-tu ?",
+    "pickHandHint": "PJ absents ou PNJ : le MJ joue leurs mains.",
+    "noHand": "Aucune main de Kessel pour toi.",
+    "prev": {
+     "incomplete": "Main incomplète",
+     "pure": "💛 SABACC PUR — imbattable !",
+     "sylopImp": "⭐ Sylop + Imposteur — paire garantie (valeur aux dés)",
+     "twoImp": "🎲 Deux Imposteurs — tout se joue aux dés !",
+     "impPlus": "🎲 Imposteur + {n} — paire si le dé donne {n}, sinon valeur |dé − {n}|",
+     "sylopPair": "⭐ Sabacc Sylop — paire de {n} !",
+     "pair": "⭐ SABACC — paire de {n} !",
+     "value": "{a} / {b} → valeur de main <b>{v}</b> (taxe si tu perds)"
+    },
+    "card": {
+     "sylop": "Sylop {fam} — copie l'autre carte",
+     "impostor": "Imposteur {fam} — valeur aux dés"
+    },
+    "keepTitle": "Quelle carte de {fam} gardes-tu ?",
+    "keepBtn": "Garder {name}",
+    "chat": {
+     "discard": "⬇️ <b>{name}</b> défausse <b>{card}</b>.",
+     "draw": "🃏 <b>{name}</b> pioche une carte <b>{fam}</b>.",
+     "drawFree": "🃏 <b>{name}</b> pioche une carte <b>{fam}</b> (gratuite).",
+     "take": "🃏 <b>{name}</b> prend <b>{card}</b> dans la défausse.",
+     "takeFree": "🃏 <b>{name}</b> prend <b>{card}</b> dans la défausse (gratuit).",
+     "immuneTax": "🛡️ <b>{name}</b> est immunisé — {label} sans effet sur lui.",
+     "taxed": "💸 <b>{name}</b> est taxé de <b>{n}</b> jeton(s) ({label}).",
+     "played": "⚡ <b>{name}</b> joue <b>{token}</b>",
+     "standEmbargo": "🚫 <b>{name}</b> subit l'embargo et reste.",
+     "stand": "✋ <b>{name}</b> reste."
+    },
+    "warn": {
+     "embargoDraw": "🚫 Embargo ! Tu dois rester ce tour.",
+     "embargo": "🚫 Embargo ! Tu dois rester.",
+     "noChips": "Plus de jetons ! Tu ne peux que Rester.",
+     "deckEmpty": "Paquet épuisé.",
+     "discardEmpty": "Défausse vide.",
+     "noTokens": "Plus de jetons de décalage."
+    },
+    "draw": {
+     "title": "Piocher (1 jeton)",
+     "discards": "Défausses : Sang → <b>{blood}</b> · Sable → <b>{sand}</b>",
+     "deckBlood": "Pioche Sang",
+     "discardBlood": "Défausse Sang",
+     "deckSand": "Pioche Sable",
+     "discardSand": "Défausse Sable"
+    },
+    "back": "Retour",
+    "confirm": "Valider",
+    "noTarget": "Aucune cible possible.",
+    "tok": {
+     "freeDraw": "Prochaine pioche gratuite.",
+     "refund": "Récupère {n} jeton(s).",
+     "immune": "Protégé des jetons jusqu'à la révélation.",
+     "fraud": "Les Imposteurs vaudront 6 à la révélation.",
+     "deval": "Les Sylops vaudront 0 à la révélation.",
+     "cook": "Classement inversé à la révélation !",
+     "primeFlavor": "🎲 Sabacc premier — {name}",
+     "primeTitle": "Sabacc premier",
+     "primePick": "Choisis le nouveau meilleur sabacc :",
+     "primeNote": "La paire de <b>{n}</b> devient le meilleur sabacc !",
+     "embargoTitle": "Embargo — quel joueur doit rester ?",
+     "immuneNote": "🛡️ {name} est immunisé — sans effet.",
+     "embargoNote": "{name} devra rester à son prochain tour.",
+     "taxTitle": "Taxe ciblée — qui paie 2 jetons ?",
+     "auditAllTitle": "Audit général — quels joueurs restent ?",
+     "auditOneTitle": "Audit ciblé — quel joueur (en Rester) paie 3 ?",
+     "embezzleImmune": "🛡️ <b>{name}</b> est immunisé au Détournement.",
+     "embezzleNote": "Détourne <b>{n}</b> jeton(s) !",
+     "pickPlayerTitle": "{token} — choisis un joueur",
+     "exhaustNote": "{name} défausse sa main et repioche.",
+     "swapNote": "{a} et {b} échangent leurs mains !",
+     "pendingNote": "{token} sur <b>{name}</b> — <i>le MJ applique via 💰 Jetons &amp; Pot</i>.",
+     "manualNote": "<i>Effet à résoudre à la table.</i>",
+     "title": "Jouer un jeton de décalage",
+     "play": "Jouer"
+    },
+    "title": "🃏 Kessel — Main de {name}",
+    "embargoBanner": "🚫 EMBARGO — tu dois rester ce tour !",
+    "emptyHand": "<i>Main vide</i>",
+    "none": "aucun",
+    "mod": {
+     "fraud": "Fraude (Imp.=6)",
+     "deval": "Dévaluation (Sylop=0)",
+     "cook": "Classement inversé",
+     "prime": "Meilleur sabacc = {n}",
+     "immune": "🛡️ Immunisé"
+    },
+    "stats": "💰 Jetons : <b>{chips}</b> · Investis : {invested}",
+    "freeReady": "· 🎫 pioche gratuite prête",
+    "shiftLabel": "Décalage :",
+    "activeMods": "⚡ Actifs : {mods}",
+    "turnHint": "Ton tour = (jeton de décalage ?) puis <b>Piocher</b> (1 jeton) ou <b>Rester</b>.",
+    "btn": {
+     "draw": "Piocher",
+     "token": "Jeton",
+     "stand": "Rester"
+    }
+   },
+   "pot": {
+    "title": "💰 Kessel — Jetons & Pot",
+    "potLine": "🏆 Pot : <b>{n} crédits</b>",
+    "edit": "modifier",
+    "editTitle": "Pot",
+    "invested": "investis {n}",
+    "pending": "⏳ <b>{type}</b> de {by} sur <b>{tgt}</b>",
+    "apply": "Appliquer",
+    "hint": "Taxes, audits, détournements et remboursements sont automatiques.",
+    "hintGm": "± pour corrections manuelles.",
+    "chat": {
+     "applyExhaust": "⚡ MJ applique <b>Épuisement</b> : <b>{name}</b> défausse et repioche.",
+     "applySwap": "⚡ MJ applique <b>Transaction directe</b> : <b>{a}</b> et <b>{b}</b> échangent leurs mains.",
+     "adjust": "💰 MJ : jetons de <b>{name}</b> → {n}.",
+     "potSet": "🏆 Le pot est maintenant de <b>{n} crédits</b>."
+    }
+   },
+   "reveal": {
+    "title": "🎯 Révélation",
+    "pendingWarn": "<b>⏳ {n} effet(s) en attente</b> (💰 Jetons &amp; Pot) — applique-les d'abord ou ignore.",
+    "modsDetected": "Modificateurs détectés (posés par les jetons joués) :",
+    "optFraud": "Fraude majeure (Imposteurs = 6, pas de dés)",
+    "optDeval": "Dévaluation (Sylop = 0)",
+    "optCook": "Comptes truqués (classement inversé)",
+    "optPrime": "Sabacc premier — valeur :",
+    "go": "Révéler !",
+    "chat": {
+     "impFraud": "🎲 Imposteur de <b>{name}</b> : <b>6</b> (Fraude majeure).",
+     "impResult": "🎲 Imposteur de <b>{name}</b> → <b>{n}</b> (dés : {d1}/{d2}).",
+     "title": "🎯 Révélation !",
+     "tie": "Égalité — <b>{names}</b> récupèrent leurs mises.",
+     "win": "<b>{name}</b> gagne le round ({label}).",
+     "gameWin": "👑 <b>{name}</b> remporte la partie et le pot de <b>{pot} crédits</b> !",
+     "credited": "💳 Crédités sur la fiche de <b>{name}</b> ({from} → {to}).",
+     "manualPay": "💰 À verser à la main (pas de fiche liée).",
+     "nextRound": "Round suivant : 🎲 Nouvelle partie avec « conserver les jetons » coché."
+    },
+    "impFlavor": "🎲 Dés d'Imposteur — {name}",
+    "impTitle": "Imposteur de {name}",
+    "impPick": "{name} choisit la valeur de son Imposteur :",
+    "lab": {
+     "pure": "💛 SABACC PUR",
+     "sylopDeval": "Sylop dévalué — valeur {n}",
+     "sylopPair": "⭐ Sabacc Sylop — paire de {n}",
+     "pair": "⭐ SABACC — paire de {n}",
+     "value": "valeur {v} ({a}/{b})"
+    },
+    "noHands": "Aucune main complète.",
+    "rowWin": "récupère {n}",
+    "rowTax": "taxe {n}",
+    "eliminated": "ÉLIMINÉ"
+   }
+  },
+  "hands": {
+   "fullSabacc": "Full Sabacc",
+   "fleet": "Flotte",
+   "rhylet": "Rhylet",
+   "wildRhylet": "Rhylet sauvage",
+   "geeWhiz": "Gee Whiz",
+   "fullStraight": "Quinte pleine",
+   "sylopStraightKhyron": "Khyron Sylop",
+   "fiveCardSquad": "Escadron à 5",
+   "squadron": "Escadron",
+   "sylopRuleOfTwo": "Règle de Deux Sylop",
+   "banthasWild": "Banthas sauvages",
+   "pureSabacc": "Sabacc pur",
+   "straightKhyron": "Quinte Khyron",
+   "idiotsRule": "Règle de l'Idiot",
+   "ruleOfTwo": "Règle de Deux",
+   "yeeHaa": "Yee-Haa",
+   "pair": "Paire",
+   "sabacc": "Sabacc",
+   "nulrhek": "Nulrhek"
+  },
+  "spike": {
+   "chat": {
+    "alias": "Table de Sabacc",
+    "draw": "🃏 <b>{name}</b> pioche une carte.",
+    "swap": "🔄 <b>{name}</b> échange une carte et prend <b>{card}</b> de la défausse.",
+    "discard": "⬇️ <b>{name}</b> défausse <b>{card}</b>.",
+    "stand": "✋ <b>{name}</b> reste.",
+    "junk": "🗑️ <b>{name}</b> jette sa main et se couche !"
+   },
+   "warn": {
+    "noTable": "Table de Sabacc introuvable (paquet/défausse)."
+   },
+   "card": {
+    "sylop": "Sylop (0)",
+    "sylopShort": "Sylop(0)",
+    "value": "Valeur {v}"
+   },
+   "hand": {
+    "pureSabacc": "💛 SABACC PUR (paire de Sylops)",
+    "sabaccZero": "⭐ SABACC (zéro)",
+    "total": "Total {sum}"
+   },
+   "lobby": {
+    "gmOnly": "Réservé au MJ — demande-lui de lancer la partie !",
+    "title": "🎰 Lancer une partie de Sabacc",
+    "kesselTitle": "🎲 Kessel Sabacc",
+    "kesselSub": "(Star Wars Outlaws)",
+    "kesselDesc": "Main de 2 cartes (Sang+Sable), paires, jetons de décalage, taxe impériale. Mise en crédits, le survivant rafle le pot. 2-4 joueurs.",
+    "spikeTitle": "🎴 Spike de Corellia",
+    "spikeSub": "(Solo)",
+    "spikeDesc": "Somme la plus proche de zéro, 3 tours, dés de Spike (doubles = tout le monde rejette). Mises libres via 💰 Pots. 2-8 joueurs.",
+    "flow": "<b>Déroulé :</b> ① Sélectionne PJ/PNJ (+ mise pour Kessel) ② à son tour, chacun ouvre <b>🃏 Ma main</b> ③ MJ : 🎲 dés / 🎯 révélation ④ le 🎩 Croupier voit et truque tout, à tout moment. Les mises se débitent des fiches de perso quand un personnage est assigné.",
+    "btnKessel": "🎲 Kessel",
+    "btnSpike": "🎴 Spike"
+   },
+   "newRound": {
+    "players": "<b>Joueurs de la manche</b> (2 cartes chacun) :",
+    "npcPlaceholder": "Nom du PNJ (ex: Lando)",
+    "addNpc": "+ PNJ 🤖",
+    "buyin": "Mise de manche (crédits/joueur)",
+    "debit": "💳 <b>Débiter la mise des fiches</b> → pot de manche",
+    "hint": "Rappelle toutes les cartes, mélange, puis distribue. La manche se joue en 3 tours ; après chaque tour, lancez les <b>Dés de Spike</b>.",
+    "deal": "Mélanger + distribuer",
+    "noPlayers": "Aucun joueur sélectionné.",
+    "potLine": "💳 Pot de manche : <b>{n} cr</b>.",
+    "debited": "Débités : {names}.",
+    "manual": "À la main : {names}.",
+    "broke": "Fauchés : {names} !",
+    "brokeEntry": "{name} ({n} cr !)",
+    "potManual": "💰 Pot de manche : <b>{n} cr</b> (encaissement à la main).",
+    "chatTitle": "🎴 Nouvelle manche de Sabacc",
+    "dealt": "2 cartes distribuées à : <b>{names}</b>.",
+    "goal": "<b>But :</b> total le plus proche de <b>zéro</b>. À votre tour : <b>Piocher</b> (puis défausser si vous voulez), <b>Échanger</b> avec le dessus de la défausse, <b>Rester</b>, ou <b>Jeter</b> votre main. 3 tours, puis Révélation.",
+    "npcNoName": "Donne un nom au PNJ.",
+    "npcName": "{name} (PNJ)",
+    "npcJoined": "🤖 {name} rejoint la table."
+   },
+   "myHand": {
+    "pickTitle": "🎩 Quelle main joues-tu ?",
+    "pickHint": "PJ absents ou PNJ : le MJ joue leurs mains.",
+    "noHand": "Aucune main de Sabacc pour toi — demande au MJ.",
+    "title": "🃏 Sabacc — Main de {name}",
+    "empty": "Main vide.",
+    "nCardsOne": "({n} carte)",
+    "nCardsMany": "({n} cartes)",
+    "topDiscard": "Dessus de la défausse : <b>{card}</b>",
+    "hint": "Un tour = <b>une</b> action : Piocher (± défausser ensuite), Échanger, Rester ou Jeter. Coche une carte pour Échanger/Défausser.",
+    "draw": "Piocher",
+    "swap": "Échanger",
+    "discard": "Défausser",
+    "stand": "Rester",
+    "junk": "Jeter",
+    "deckEmpty": "Paquet épuisé — le MJ doit lancer une Nouvelle manche.",
+    "pickCardSwap": "Coche d'abord la carte à donner.",
+    "discardEmpty": "La défausse est vide.",
+    "pickCard": "Coche d'abord une carte."
+   },
+   "dice": {
+    "flavor": "🎲 Dés de Spike — fin de tour",
+    "spikeTitle": "⚡ SPIKE ! Double {n} !",
+    "spikeBody": "Toutes les mains sont rejetées et remplacées par le même nombre de cartes :",
+    "noDouble": "🎲 <b>{a} / {b}</b> — pas de doubles, la manche continue."
+   },
+   "reveal": {
+    "noHands": "Aucune main en jeu.",
+    "sabaccZero": "Sabacc (somme 0)",
+    "key": "clé {k}",
+    "payManual": "(à verser à la main à {name})",
+    "potRound": "💰 <b>{name}</b> remporte le pot de manche.",
+    "potSabacc": "💛 Sabacc ! Pot de Sabacc remporté !",
+    "potSplit": "💰 Pot de manche partagé entre {names} (mort subite : tirage à l'aveugle).",
+    "title": "🏆 Révélation !",
+    "tie": "Égalité totale entre <b>{names}</b> — <b>mort subite</b> : chacun tire 1 carte à l'aveugle, la plus proche de zéro gagne.",
+    "wins": "<b>{name}</b> gagne avec <b>{hand}</b>.",
+    "footer": "Classement : Sabacc classée (rang puis clé) &gt; Sabacc &gt; Nulrhek (proche de 0, positif gagne). Départages : nb cartes, ∑|cartes|, plus haute |carte|, plus haute positive, couleur assortie. Voir 📖 « Mains classées du Sabacc »."
+   },
+   "pots": {
+    "cashOnly": "(à payer en liquide)",
+    "insufficient": "Crédits insuffisants ({n}) !",
+    "sheet": "💳 (fiche : {from} → {to})",
+    "whoWins": "Qui remporte {pot} ?",
+    "roundPotName": "le pot de manche",
+    "sabaccPotName": "le pot de Sabacc",
+    "payManual": "(à verser à la main)",
+    "roundPot": "POT DE MANCHE",
+    "sabaccPot": "POT DE SABACC",
+    "credits": "crédits",
+    "hint": "Miser alimente le pot de manche. Le pot de Sabacc grossit à chaque manche (ante) et n'est gagné que sur un Sabacc (zéro).",
+    "bet": "Miser {n}",
+    "ante": "Ante Sabacc +10",
+    "payRound": "Payer manche",
+    "paySabacc": "Payer Sabacc",
+    "chatBet": "💰 <b>{name}</b> mise {n} cr (pot de manche : {total}).",
+    "chatAnte": "💛 <b>{name}</b> alimente le pot de Sabacc (+{n} → {total}).",
+    "chatPayRound": "🏆 Le pot de manche (<b>{n} cr</b>) va à {to}.",
+    "chatPaySabacc": "💛 Le pot de Sabacc (<b>{n} cr</b>) va à {to} !"
+   }
+  }
+ }
+}
