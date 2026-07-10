@@ -2,7 +2,7 @@
   "id": "swffg-sabacc",
   "title": "Sabacc — Star Wars FFG",
   "description": "Two full Sabacc card games for the Star Wars FFG system: Corellian Spike (62-card deck, spike dice, the 17 official ranked hands, hand & sabacc pots) and Kessel Sabacc (Outlaws style — Blood & Sand decks, Impostors, Sylops, 16 shift tokens). Automated dealing, private hands, credits from character sheets, playable table scenes. Fully bilingual English/French.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     {
       "name": "wanoo"

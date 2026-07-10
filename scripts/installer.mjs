@@ -67,6 +67,7 @@ export async function installContent({ force = false } = {}) {
         name: cardName(c.i18n) || c.name, type: "base", suit: c.suit ?? "", value: c.value,
         description: c.i18n?.tpl === "token" ? t(`cards.token.${c.i18n.key}.desc`) : (c.description ?? ""),
         faces: c.faces, back: c.back ?? {},
+        face: c.face ?? 0, // a null face renders the card back → "Unknown" names
         // kind (num/sylop/imposteur/jeton) drives Kessel logic — module flag + legacy world flag
         flags: c.kind ? { [MOD]: { kesselKind: c.kind }, world: { kesselKind: c.kind } } : {},
       })),
