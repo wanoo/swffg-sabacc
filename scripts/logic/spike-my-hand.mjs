@@ -1,5 +1,6 @@
 // Corellian Spike — player hand window: draw / swap / discard / stand / junk (one action per turn).
-import { MOD, t, resetFlag } from "../util.mjs";
+import { MOD, t } from "../util.mjs";
+import { passCards, drawCards, resetStackFlag } from "../net.mjs";
 
 export default async function run(scope = {}) {
   const deck = game.cards.find(c=>c.flags?.[MOD]?.role==="spike-deck");
@@ -55,11 +56,11 @@ export default async function run(scope = {}) {
         const rig = foundry.utils.deepClone(deck.getFlag("world","srig") ?? {});
         const rc = rig[uid] ? deck.cards.get(rig[uid]) : null;
         if(rc && !rc.drawn){
-          await deck.pass(my,[rc.id],{chatNotification:false});
+          await passCards(deck, my, [rc.id]);
           delete rig[uid];
-          await resetFlag(deck,"world","srig",rig);
+          await resetStackFlag(deck,"world","srig",rig);
         } else {
-          await my.draw(deck, 1, {how:CONST.CARD_DRAW_MODES.RANDOM, chatNotification:false});
+          await drawCards(my, deck, 1, CONST.CARD_DRAW_MODES.RANDOM);
         }
         say(t("spike.chat.draw",{name:me()})); show();
       }},
@@ -67,21 +68,21 @@ export default async function run(scope = {}) {
         const id = selId(html), top = topDiscard();
         if(!id){ ui.notifications.warn(t("spike.myHand.pickCardSwap")); return show(); }
         if(!top){ ui.notifications.warn(t("spike.myHand.discardEmpty")); return show(); }
-        await my.pass(discard, [id], {chatNotification:false});
-        await discard.pass(my, [top.id], {chatNotification:false});
+        await passCards(my, discard, [id]);
+        await passCards(discard, my, [top.id]);
         say(t("spike.chat.swap",{name:me(), card:top.name})); show();
       }},
       disc:{ icon:'<i class="fas fa-arrow-down"></i>', label:t("spike.myHand.discard"), callback: async (html)=>{
         const id = selId(html);
         if(!id){ ui.notifications.warn(t("spike.myHand.pickCard")); return show(); }
         const c = my.cards.get(id);
-        await my.pass(discard, [id], {chatNotification:false});
+        await passCards(my, discard, [id]);
         say(t("spike.chat.discard",{name:me(), card:c.name})); show();
       }},
       stand:{ icon:'<i class="fas fa-hand-paper"></i>', label:t("spike.myHand.stand"), callback: ()=>say(t("spike.chat.stand",{name:me()})) },
       junk:{ icon:'<i class="fas fa-trash"></i>', label:t("spike.myHand.junk"), callback: async ()=>{
         const ids = my.cards.map(c=>c.id);
-        if(ids.length) await my.pass(discard, ids, {chatNotification:false});
+        if(ids.length) await passCards(my, discard, ids);
         say(t("spike.chat.junk",{name:me()}));
       }},
     }, default:"draw" }, {width:520}).render(true);

@@ -151,6 +151,10 @@
    "assignCharacter": "Assign yourself a character (right-click the actor → Assign) or select your token.",
    "gmOnly": "GM only."
   },
+  "net": {
+   "noGM": "No Gamemaster is connected — the action cannot be processed. Ask your GM to log in.",
+   "timeout": "The action timed out waiting for the Gamemaster. Please try again."
+  },
   "croupier": {
    "title": "🎩 Sabacc — The Dealer (GM)",
    "alias": "🎩 Dealer",

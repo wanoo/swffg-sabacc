@@ -1,5 +1,6 @@
 /** Kessel Sabacc — player hand: view cards, draw (deck/discard), stand, play shift tokens. */
 import { MOD, t, findCards, autoHeight } from "../util.mjs";
+import { passCards, drawCards, dealCards, setStackFlag, unsetStackFlag } from "../net.mjs";
 
 export default async function run(scope = {}) {
   const deckSang = findCards("kessel-deck-sang"), deckSable = findCards("kessel-deck-sable"),
@@ -13,11 +14,9 @@ export default async function run(scope = {}) {
   const pname = h => { const u = String(uidOf(h) ?? ""); return u.startsWith("npc:") ? u.split(":")[1] : (game.users.get(u)?.name ?? h.name); };
   const allStats = () => foundry.utils.deepClone(deckSang.getFlag("world", "kstats") ?? {});
   const statsOf = u => allStats()[u] ?? { chips: 0, invested: 0, freeDraw: 0 };
-  const setStatsOf = async (u, s) => { const a = allStats(); a[u] = s; await deckSang.setFlag("world", "kstats", a); };
+  const setStatsOf = async (u, s) => { const a = allStats(); a[u] = s; await setStackFlag(deckSang, "world", "kstats", a); };
   const modsGet = () => foundry.utils.deepClone(deckSang.getFlag("world", "kmods") ?? { immune: [], embargo: [] });
-  const modsSet = m => deckSang.setFlag("world", "kmods", m);
-  const pendGet = () => foundry.utils.deepClone(deckSang.getFlag("world", "kpending") ?? []);
-  const pendSet = p => deckSang.setFlag("world", "kpending", p);
+  const modsSet = m => setStackFlag(deckSang, "world", "kmods", m);
   const gameCards = h => h.cards.contents.filter(c => c.suit !== "jeton");
   const tokCards = h => h.cards.contents.filter(c => c.suit === "jeton");
   // Card kind: flag first, image path fallback (never the localized name).
@@ -70,7 +69,7 @@ export default async function run(scope = {}) {
         content: `<div style="display:flex;gap:10px;justify-content:center">${cs.map(c => `<div style="text-align:center"><img src="${c.faces[0].img}" width="110" title="${cardTitle(c)}"><br><b>${c.faces[0].name}</b></div>`).join("")}</div>`,
         buttons: Object.fromEntries(cs.map((c, i) => [`b${i}`, { label: t("kessel.myHand.keepBtn", { name: c.faces[0].name }), callback: async () => {
           const other = cs[i ^ 1];
-          await my.pass(def, [other.id], { chatNotification: false });
+          await passCards(my, def, [other.id]);
           say(t("kessel.myHand.chat.discard", { name: me, card: other.name })); res();
         } }])),
         close: () => res(), render: autoHeight,
@@ -93,18 +92,18 @@ export default async function run(scope = {}) {
       const rigged = rig[uid]?.[fam];
       const riggedCard = rigged ? deck.cards.get(rigged) : null;
       if (riggedCard && !riggedCard.drawn) {
-        await deck.pass(my, [riggedCard.id], { chatNotification: false });
+        await passCards(deck, my, [riggedCard.id]);
         delete rig[uid][fam];
-        await deckSang.unsetFlag("world", "krig");
-        await deckSang.setFlag("world", "krig", rig);
+        await unsetStackFlag(deckSang, "world", "krig");
+        await setStackFlag(deckSang, "world", "krig", rig);
       } else {
-        await my.draw(deck, 1, { how: CONST.CARD_DRAW_MODES.RANDOM, chatNotification: false });
+        await drawCards(my, deck, 1, CONST.CARD_DRAW_MODES.RANDOM);
       }
       say(t(free ? "kessel.myHand.chat.drawFree" : "kessel.myHand.chat.draw", { name: me, fam: famName(fam) }));
     } else {
       const top = topOf(def);
       if (!top) { ui.notifications.warn(t("kessel.myHand.warn.discardEmpty")); return show(); }
-      await def.pass(my, [top.id], { chatNotification: false });
+      await passCards(def, my, [top.id]);
       say(t(free ? "kessel.myHand.chat.takeFree" : "kessel.myHand.chat.take", { name: me, card: top.name }));
     }
     await keepOne(fam, def);
@@ -188,28 +187,22 @@ export default async function run(scope = {}) {
         const tg = await pickTarget(t("kessel.myHand.tok.pickPlayerTitle", { token: tokName })); if (!tg) return show();
         const t0 = tg[0];
         if (immune(mods, t0)) { note = t("kessel.myHand.tok.immuneNote", { name: t0.name }); break; }
-        if (game.user.isGM) {
-          if (slug === "jeton-08") {
-            const cs = gameCards(t0.h);
-            for (const c of cs) await t0.h.pass(c.suit === "sang" ? defSang : defSable, [c.id], { chatNotification: false });
-            await deckSang.deal([t0.h], 1, { how: TOP, chatNotification: false });
-            await deckSable.deal([t0.h], 1, { how: TOP, chatNotification: false });
-            note = t("kessel.myHand.tok.exhaustNote", { name: t0.name });
-          } else {
-            const mine = gameCards(my), theirs = gameCards(t0.h);
-            await my.pass(t0.h, mine.map(c => c.id), { chatNotification: false });
-            await t0.h.pass(my, theirs.map(c => c.id), { chatNotification: false });
-            note = t("kessel.myHand.tok.swapNote", { a: me, b: t0.name });
-          }
-        } else {
-          const p = pendGet(); p.push({ type: slug, by: me, byUid: uid, tgt: t0.name, tgtUid: t0.uid });
-          await pendSet(p);
-          note = t("kessel.myHand.tok.pendingNote", { token: tokName, name: t0.name });
+        if (slug === "jeton-08") {   // Exhaustion — dump target's hand, redeal 1+1 (GM-relayed for players)
+          const cs = gameCards(t0.h);
+          for (const c of cs) await passCards(t0.h, c.suit === "sang" ? defSang : defSable, [c.id]);
+          await dealCards(deckSang, [t0.h], 1, TOP);
+          await dealCards(deckSable, [t0.h], 1, TOP);
+          note = t("kessel.myHand.tok.exhaustNote", { name: t0.name });
+        } else {                     // Direct Transaction — swap my hand with target's
+          const mine = gameCards(my), theirs = gameCards(t0.h);
+          await passCards(my, t0.h, mine.map(c => c.id));
+          await passCards(t0.h, my, theirs.map(c => c.id));
+          note = t("kessel.myHand.tok.swapNote", { a: me, b: t0.name });
         }
         break; }
       default: note = t("kessel.myHand.tok.manualNote");
     }
-    await my.pass(tokPlayed, [tk.id], { chatNotification: false });
+    await passCards(my, tokPlayed, [tk.id]);
     say(`<div style="display:flex;gap:8px;align-items:center"><img src="${tk.faces[0].img}" width="46" style="border-radius:4px"><div>${t("kessel.myHand.chat.played", { name: me, token: tk.name })}<br><span style="font-size:12px">${(tk.description || "").replace(/<[^>]+>/g, "")} ${note}</span></div></div>`);
     show();
   }

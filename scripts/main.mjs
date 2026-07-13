@@ -1,6 +1,7 @@
 /** Sabacc & Workshops — entry point. Exposes the API and offers first-run content install. */
 import { MOD, t } from "./util.mjs";
 import { installContent } from "./installer.mjs";
+import { registerNet } from "./net.mjs";
 
 const LOGIC = {
   "sabacc-lobby":      () => import("./logic/sabacc-lobby.mjs"),
@@ -28,6 +29,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", async () => {
+  registerNet();   // GM relay for player-initiated card/flag mutations
   const mod = game.modules.get(MOD);
   mod.api = {
     run: async (slug, scope = {}) => {

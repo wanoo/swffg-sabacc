@@ -151,6 +151,10 @@
    "assignCharacter": "Assigne-toi un personnage (clic droit sur l'acteur → Assigner) ou sélectionne ton token.",
    "gmOnly": "Réservé au MJ."
   },
+  "net": {
+   "noGM": "Aucun MJ connecté — action impossible. Demande à ton MJ de se connecter.",
+   "timeout": "L'action a expiré en attendant le MJ. Réessaie."
+  },
   "croupier": {
    "title": "🎩 Sabacc — Le Croupier (MJ)",
    "alias": "🎩 Croupier",

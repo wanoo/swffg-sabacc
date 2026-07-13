@@ -1,5 +1,6 @@
 // Corellian Spike — pots window: bet into round pot, feed the Sabacc pot (ante), GM pays out.
 import { MOD, t, myActor } from "../util.mjs";
+import { setStackFlag } from "../net.mjs";
 
 export default async function run(scope = {}) {
   const deck = game.cards.find(c=>c.flags?.[MOD]?.role==="spike-deck");
@@ -40,13 +41,13 @@ export default async function run(scope = {}) {
       </div>
       <div style="font-size:11px;opacity:.7">${t("spike.pots.hint")}</div></div>`;
     const btns = {
-      b5:{ label:t("spike.pots.bet",{n:5}), callback:async ()=>{ const d=await debit(5); if(d===null) return show(); await deck.setFlag("world","pots",{...p, manche:p.manche+5}); say(`${t("spike.pots.chatBet",{name:me(), n:5, total:p.manche+5})}${d}`); show(); }},
-      b20:{ label:t("spike.pots.bet",{n:20}), callback:async ()=>{ const d=await debit(20); if(d===null) return show(); await deck.setFlag("world","pots",{...p, manche:p.manche+20}); say(`${t("spike.pots.chatBet",{name:me(), n:20, total:p.manche+20})}${d}`); show(); }},
-      ante:{ label:t("spike.pots.ante"), callback:async ()=>{ const d=await debit(10); if(d===null) return show(); await deck.setFlag("world","pots",{...p, sabacc:p.sabacc+10}); say(`${t("spike.pots.chatAnte",{name:me(), n:10, total:p.sabacc+10})}${d}`); show(); }},
+      b5:{ label:t("spike.pots.bet",{n:5}), callback:async ()=>{ const d=await debit(5); if(d===null) return show(); await setStackFlag(deck,"world","pots",{...p, manche:p.manche+5}); say(`${t("spike.pots.chatBet",{name:me(), n:5, total:p.manche+5})}${d}`); show(); }},
+      b20:{ label:t("spike.pots.bet",{n:20}), callback:async ()=>{ const d=await debit(20); if(d===null) return show(); await setStackFlag(deck,"world","pots",{...p, manche:p.manche+20}); say(`${t("spike.pots.chatBet",{name:me(), n:20, total:p.manche+20})}${d}`); show(); }},
+      ante:{ label:t("spike.pots.ante"), callback:async ()=>{ const d=await debit(10); if(d===null) return show(); await setStackFlag(deck,"world","pots",{...p, sabacc:p.sabacc+10}); say(`${t("spike.pots.chatAnte",{name:me(), n:10, total:p.sabacc+10})}${d}`); show(); }},
     };
     if(gm){
-      btns.payM = { label:t("spike.pots.payRound"), callback:async ()=>{ const to=await payTo(p.manche,t("spike.pots.roundPotName")); if(!to) return show(); await deck.setFlag("world","pots",{...p, manche:0}); say(t("spike.pots.chatPayRound",{n:p.manche, to})); show(); }};
-      btns.payS = { label:t("spike.pots.paySabacc"), callback:async ()=>{ const to=await payTo(p.sabacc,t("spike.pots.sabaccPotName")); if(!to) return show(); await deck.setFlag("world","pots",{...p, sabacc:0}); say(t("spike.pots.chatPaySabacc",{n:p.sabacc, to})); show(); }};
+      btns.payM = { label:t("spike.pots.payRound"), callback:async ()=>{ const to=await payTo(p.manche,t("spike.pots.roundPotName")); if(!to) return show(); await setStackFlag(deck,"world","pots",{...p, manche:0}); say(t("spike.pots.chatPayRound",{n:p.manche, to})); show(); }};
+      btns.payS = { label:t("spike.pots.paySabacc"), callback:async ()=>{ const to=await payTo(p.sabacc,t("spike.pots.sabaccPotName")); if(!to) return show(); await setStackFlag(deck,"world","pots",{...p, sabacc:0}); say(t("spike.pots.chatPaySabacc",{n:p.sabacc, to})); show(); }};
     }
     btns.close = { icon:'<i class="fas fa-times"></i>', label:t("common.close") };
     new Dialog({ title:t("macros.spike-pots"), content, buttons:btns, default:"close" }, {width:460}).render(true);
