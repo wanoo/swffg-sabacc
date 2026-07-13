@@ -152,8 +152,8 @@
    "gmOnly": "GM only."
   },
   "net": {
-   "noGM": "No Gamemaster is connected — the action cannot be processed. Ask your GM to log in.",
-   "timeout": "The action timed out waiting for the Gamemaster. Please try again."
+   "noGM": "No Gamemaster is connected — a GM must be online to deal cards and resolve actions.",
+   "timeout": "The Gamemaster did not respond (they may be disconnected). Make sure exactly one GM is online, then try again."
   },
   "croupier": {
    "title": "🎩 Sabacc — The Dealer (GM)",

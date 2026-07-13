@@ -48,6 +48,6 @@
   "SBWK.common.no": "No",
   "SBWK.common.assignCharacter": "Assign yourself a character (right-click the actor → Assign) or select your token.",
   "SBWK.common.gmOnly": "GM only.",
-  "SBWK.net.noGM": "No Gamemaster is connected — the action cannot be processed. Ask your GM to log in.",
-  "SBWK.net.timeout": "The action timed out waiting for the Gamemaster. Please try again."
+  "SBWK.net.noGM": "No Gamemaster is connected — a GM must be online to deal cards and resolve actions.",
+  "SBWK.net.timeout": "The Gamemaster did not respond (they may be disconnected). Make sure exactly one GM is online, then try again."
 }

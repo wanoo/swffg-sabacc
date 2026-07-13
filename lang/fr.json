@@ -152,8 +152,8 @@
    "gmOnly": "Réservé au MJ."
   },
   "net": {
-   "noGM": "Aucun MJ connecté — action impossible. Demande à ton MJ de se connecter.",
-   "timeout": "L'action a expiré en attendant le MJ. Réessaie."
+   "noGM": "Aucun MJ connecté — un MJ doit être en ligne pour distribuer les cartes et résoudre les actions.",
+   "timeout": "Le MJ n'a pas répondu (peut-être déconnecté). Assure-toi qu'un seul MJ est en ligne, puis réessaie."
   },
   "croupier": {
    "title": "🎩 Sabacc — Le Croupier (MJ)",

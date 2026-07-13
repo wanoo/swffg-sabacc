@@ -48,6 +48,6 @@
   "SBWK.common.no": "Non",
   "SBWK.common.assignCharacter": "Assigne-toi un personnage (clic droit sur l'acteur → Assigner) ou sélectionne ton token.",
   "SBWK.common.gmOnly": "Réservé au MJ.",
-  "SBWK.net.noGM": "Aucun MJ connecté — action impossible. Demande à ton MJ de se connecter.",
-  "SBWK.net.timeout": "L'action a expiré en attendant le MJ. Réessaie."
+  "SBWK.net.noGM": "Aucun MJ connecté — un MJ doit être en ligne pour distribuer les cartes et résoudre les actions.",
+  "SBWK.net.timeout": "Le MJ n'a pas répondu (peut-être déconnecté). Assure-toi qu'un seul MJ est en ligne, puis réessaie."
 }
