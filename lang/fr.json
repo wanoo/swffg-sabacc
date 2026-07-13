@@ -153,7 +153,7 @@
   },
   "net": {
    "noGM": "Aucun MJ connecté — un MJ doit être en ligne pour distribuer les cartes et résoudre les actions.",
-   "timeout": "Le MJ n'a pas répondu (peut-être déconnecté). Assure-toi qu'un seul MJ est en ligne, puis réessaie."
+   "timeout": "Aucun MJ n'a répondu. Un MJ doit avoir le jeu réellement ouvert (une connexion de fond / bot est ignorée). Réessaie."
   },
   "croupier": {
    "title": "🎩 Sabacc — Le Croupier (MJ)",

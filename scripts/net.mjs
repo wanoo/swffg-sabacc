@@ -4,20 +4,24 @@
  * Why: Foundry's Cards permissions are {view:"LIMITED", update:"OWNER"} and card ops
  * (pass/draw/deal) + setFlag mutate the deck / discards / piles, which players do NOT own.
  * There is no built-in GM delegation, so a player calling `deck.pass(...)` is rejected.
- * Here the player emits a request over the module socket; the primary active GM executes the
- * allow-listed operation on the real (owned) documents and replies. The deck stays LIMITED
- * (players never need to own or write it), so its contents remain out of the sheet UI.
  *
- * Public helpers run DIRECTLY when the caller is a GM (owns everything) and RELAY otherwise,
- * so call sites are identical regardless of who runs the macro.
+ * Executor election by LIVENESS (not by `activeGM`): a bare socket-connected GM — e.g. an
+ * automation/bridge account (MCP) that holds a connection without a running game client — can
+ * occupy the `activeGM` slot yet never execute anything, silently breaking every player action.
+ * So the requester first PINGS every GM and delegates to the FIRST one that actually answers
+ * (proving a live handler). Dead/headless GMs never answer and are skipped. Exactly one GM (the
+ * first responder) receives the op → an action is never executed twice. GM callers run directly.
  */
 import { MOD } from "./util.mjs";
 
 const CH = `module.${MOD}`;
-const pending = new Map();            // requestId -> {resolve, reject}
+const PING_MS = 2500;                  // wait this long for a live GM to answer the ping
+const OP_MS = 10000;                   // wait this long for the chosen GM to run the op
+const pending = new Map();             // requestId -> {resolve, reject}
+const pings = new Map();               // pingId   -> resolve (first pong wins)
 const isStack = c => !!(c?.flags?.[MOD]?.role);   // only touch sabacc-managed stacks
 
-// ---- allow-listed privileged operations (executed on the GM client) ----
+// ---- allow-listed privileged operations (executed on a GM client) ----
 const EXEC = {
   async pass({ from, to, ids, options }) {
     const f = game.cards.get(from), tt = game.cards.get(to);
@@ -58,17 +62,27 @@ const EXEC = {
   },
 };
 
-/** Install the socket listener. Every client runs this; only the primary GM executes requests. */
+/** Install the socket listener. Every client runs this; GMs answer pings and the chosen GM executes. */
 export function registerNet() {
   game.socket.on(CH, async msg => {
     if (!msg || typeof msg !== "object") return;
+
+    if (msg.type === "ping") {                       // liveness probe — only a live GM client answers
+      if (game.user.isGM) game.socket.emit(CH, { type: "pong", pingId: msg.pingId, gm: game.user.id });
+      return;
+    }
+    if (msg.type === "pong") {
+      const resolve = pings.get(msg.pingId);
+      if (resolve) { pings.delete(msg.pingId); resolve(msg.gm); }   // first responder wins
+      return;
+    }
     if (msg.type === "res") {
       const p = pending.get(msg.id);
       if (p) { pending.delete(msg.id); msg.ok ? p.resolve(msg.result) : p.reject(new Error(msg.error)); }
       return;
     }
     if (msg.type === "req") {
-      if (game.user !== game.users.activeGM) return;   // exactly one executor
+      if (game.user.id !== msg.targetGM) return;     // exactly the elected GM executes
       let res;
       try {
         const fn = EXEC[msg.op];
@@ -84,11 +98,18 @@ export function registerNet() {
   });
 }
 
-function relay(op, payload) {
-  if (!game.users.activeGM) {
-    ui.notifications?.error(game.i18n.localize("SBWK.net.noGM"));
-    return Promise.reject(new Error("no active GM to process the action"));
-  }
+/** Ping every GM; resolve with the id of the FIRST live responder, or null if none answers in time. */
+function pickLiveGM() {
+  return new Promise(resolve => {
+    const pingId = foundry.utils.randomID();
+    pings.set(pingId, resolve);
+    setTimeout(() => { if (pings.has(pingId)) { pings.delete(pingId); resolve(null); } }, PING_MS);
+    game.socket.emit(CH, { type: "ping", pingId, from: game.user.id });
+  });
+}
+
+/** Send the op to one elected GM and await its reply. */
+function sendTo(op, payload, targetGM) {
   return new Promise((resolve, reject) => {
     const id = foundry.utils.randomID();
     pending.set(id, { resolve, reject });
@@ -98,17 +119,30 @@ function relay(op, payload) {
         ui.notifications?.warn(game.i18n.localize("SBWK.net.timeout"));
         reject(new Error("GM relay timeout"));
       }
-    }, 20000);
-    game.socket.emit(CH, { type: "req", id, op, payload, from: game.user.id });
+    }, OP_MS);
+    game.socket.emit(CH, { type: "req", id, op, payload, targetGM, from: game.user.id });
   });
+}
+
+async function relay(op, payload) {
+  if (!game.users.some(u => u.isGM && u.active)) {
+    ui.notifications?.error(game.i18n.localize("SBWK.net.noGM"));
+    throw new Error("no active GM to process the action");
+  }
+  const gm = await pickLiveGM();
+  if (!gm) {                                          // GMs connected, but none has a live game client
+    ui.notifications?.warn(game.i18n.localize("SBWK.net.timeout"));
+    throw new Error("no responsive GM");
+  }
+  return sendTo(op, payload, gm);
 }
 
 const via = (op, payload) => (game.user.isGM ? EXEC[op](payload) : relay(op, payload));
 
 // ---- public API (identical call sites for GM and player) ----
-export const passCards   = (from, to, ids, options)   => via("pass",   { from: from.id, to: to.id, ids, options });
-export const drawCards   = (hand, deck, n, how, options) => via("draw", { hand: hand.id, deck: deck.id, n, how, options });
-export const dealCards   = (deck, toHands, n, how, options) => via("deal", { deck: deck.id, to: toHands.map(h => h.id), n, how, options });
-export const setStackFlag   = (stack, scope, key, value) => via("setFlag",   { stack: stack.id, scope, key, value });
-export const unsetStackFlag = (stack, scope, key)        => via("unsetFlag", { stack: stack.id, scope, key });
-export const resetStackFlag = (stack, scope, key, value) => via("resetFlag", { stack: stack.id, scope, key, value });
+export const passCards   = (from, to, ids, options)         => via("pass",   { from: from.id, to: to.id, ids, options });
+export const drawCards   = (hand, deck, n, how, options)    => via("draw",   { hand: hand.id, deck: deck.id, n, how, options });
+export const dealCards   = (deck, toHands, n, how, options) => via("deal",   { deck: deck.id, to: toHands.map(h => h.id), n, how, options });
+export const setStackFlag   = (stack, scope, key, value)    => via("setFlag",   { stack: stack.id, scope, key, value });
+export const unsetStackFlag = (stack, scope, key)           => via("unsetFlag", { stack: stack.id, scope, key });
+export const resetStackFlag = (stack, scope, key, value)    => via("resetFlag", { stack: stack.id, scope, key, value });
