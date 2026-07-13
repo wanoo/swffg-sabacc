@@ -17,6 +17,20 @@ Fully bilingual **English / French** — content installs in your world's langua
 - Chips, buy-in and pot handled from character sheets; Imperial tax; automated reveal.
 - Playable scene with clickable table (requires *Monk's Active Tile Triggers*, optional).
 
+## 📸 Screenshots
+
+**Immersive card table — clickable tiles for every action**
+
+![Sabacc table scene](media/screenshot-table.png)
+
+| Corellian Spike — a player's hand | Kessel — a player's hand |
+| :---: | :---: |
+| ![Corellian Spike hand](media/screenshot-spike-hand.png) | ![Kessel hand](media/screenshot-kessel-hand.png) |
+
+**GM table management — the Croupier (GM-only)**
+
+![Le Croupier](media/screenshot-croupier.png)
+
 ## Install
 1. Install the module (manifest URL or zip) and enable it in your world.
 2. On first load as GM, accept the install prompt — it creates the macro folders,
@@ -48,6 +62,20 @@ Entièrement bilingue **français / anglais** — le contenu s'installe dans la 
 - Paquets Sang & Sable (22 cartes : 1–6 ×3, 3 Imposteurs, 1 Sylop), 16 jetons de décalage.
 - Jetons, buy-in et pot gérés depuis les fiches ; taxe impériale ; révélation automatisée.
 - Scène jouable avec table cliquable (*Monk's Active Tile Triggers*, optionnel).
+
+## 📸 Captures d'écran
+
+**Table de jeu immersive — tuiles cliquables pour chaque action**
+
+![Scène table de Sabacc](media/screenshot-table.png)
+
+| Spike de Corellia — main d'un joueur | Kessel — main d'un joueur |
+| :---: | :---: |
+| ![Main Spike](media/screenshot-spike-hand.png) | ![Main Kessel](media/screenshot-kessel-hand.png) |
+
+**Gestion de table MJ — le Croupier (réservé au MJ)**
+
+![Le Croupier](media/screenshot-croupier.png)
 
 ## Installation
 1. Installe le module (URL de manifest ou zip) puis active-le dans ton monde.
