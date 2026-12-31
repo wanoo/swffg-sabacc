@@ -20,42 +20,47 @@ const OP_MS = 10000;                   // wait this long for the chosen GM to ru
 const pending = new Map();             // requestId -> {resolve, reject}
 const pings = new Map();               // pingId   -> resolve (first pong wins)
 const isStack = c => !!(c?.flags?.[MOD]?.role);   // only touch sabacc-managed stacks
+// The only flags the game writes. shortcut: a player can still edit these from the console (the rules run
+// on the player's client); move the rules to the GM side if the table needs cheat-proof play.
+const FLAGS = new Set(["kstats", "kmods", "krig", "srig", "pots"]);
+const flagOk = (scope, key) => scope === "world" && FLAGS.has(String(key).split(".")[0]);
+const few = n => Math.max(1, Math.min(5, Number(n) || 1));
 
 // ---- allow-listed privileged operations (executed on a GM client) ----
 const EXEC = {
-  async pass({ from, to, ids, options }) {
+  async pass({ from, to, ids }) {
     const f = game.cards.get(from), tt = game.cards.get(to);
     if (!isStack(f) || !isStack(tt)) throw new Error("relay.pass: non-sabacc stack");
-    await f.pass(tt, ids, { chatNotification: false, ...(options || {}) });
+    await f.pass(tt, ids, { chatNotification: false });
     return true;
   },
-  async draw({ hand, deck, n, how, options }) {
+  async draw({ hand, deck, n, how }) {
     const h = game.cards.get(hand), d = game.cards.get(deck);
     if (!isStack(h) || !isStack(d)) throw new Error("relay.draw: non-sabacc stack");
-    await h.draw(d, n, { how, chatNotification: false, ...(options || {}) });
+    await h.draw(d, few(n), { how, chatNotification: false });
     return true;
   },
-  async deal({ deck, to, n, how, options }) {
+  async deal({ deck, to, n, how }) {
     const d = game.cards.get(deck), hs = (to || []).map(id => game.cards.get(id));
     if (!isStack(d) || hs.some(h => !isStack(h))) throw new Error("relay.deal: non-sabacc stack");
-    await d.deal(hs, n, { how, chatNotification: false, ...(options || {}) });
+    await d.deal(hs, few(n), { how, chatNotification: false });
     return true;
   },
   async setFlag({ stack, scope, key, value }) {
     const s = game.cards.get(stack);
-    if (!isStack(s)) throw new Error("relay.setFlag: non-sabacc stack");
+    if (!isStack(s) || !flagOk(scope, key)) throw new Error("relay.setFlag: not a sabacc flag");
     await s.setFlag(scope, key, value);
     return true;
   },
   async unsetFlag({ stack, scope, key }) {
     const s = game.cards.get(stack);
-    if (!isStack(s)) throw new Error("relay.unsetFlag: non-sabacc stack");
+    if (!isStack(s) || !flagOk(scope, key)) throw new Error("relay.unsetFlag: not a sabacc flag");
     await s.unsetFlag(scope, key);
     return true;
   },
   async resetFlag({ stack, scope, key, value }) {   // unset (clear merge) then set
     const s = game.cards.get(stack);
-    if (!isStack(s)) throw new Error("relay.resetFlag: non-sabacc stack");
+    if (!isStack(s) || !flagOk(scope, key)) throw new Error("relay.resetFlag: not a sabacc flag");
     await s.unsetFlag(scope, key).catch(() => {});
     await s.setFlag(scope, key, value);
     return true;
@@ -64,7 +69,7 @@ const EXEC = {
 
 /** Install the socket listener. Every client runs this; GMs answer pings and the chosen GM executes. */
 export function registerNet() {
-  game.socket.on(CH, async msg => {
+  game.socket.on(CH, async (msg, senderId) => {
     if (!msg || typeof msg !== "object") return;
 
     if (msg.type === "ping") {                       // liveness probe — only a live GM client answers
@@ -83,6 +88,8 @@ export function registerNet() {
     }
     if (msg.type === "req") {
       if (game.user.id !== msg.targetGM) return;     // exactly the elected GM executes
+      // Foundry 14 passes the sender's id; when it is known, it must be a connected user of this world
+      if (senderId && !game.users.get(senderId)?.active) return;
       let res;
       try {
         const fn = EXEC[msg.op];
@@ -140,9 +147,9 @@ async function relay(op, payload) {
 const via = (op, payload) => (game.user.isGM ? EXEC[op](payload) : relay(op, payload));
 
 // ---- public API (identical call sites for GM and player) ----
-export const passCards   = (from, to, ids, options)         => via("pass",   { from: from.id, to: to.id, ids, options });
-export const drawCards   = (hand, deck, n, how, options)    => via("draw",   { hand: hand.id, deck: deck.id, n, how, options });
-export const dealCards   = (deck, toHands, n, how, options) => via("deal",   { deck: deck.id, to: toHands.map(h => h.id), n, how, options });
+export const passCards   = (from, to, ids)       => via("pass",   { from: from.id, to: to.id, ids });
+export const drawCards   = (hand, deck, n, how)  => via("draw",   { hand: hand.id, deck: deck.id, n, how });
+export const dealCards   = (deck, toHands, n, how) => via("deal", { deck: deck.id, to: toHands.map(h => h.id), n, how });
 export const setStackFlag   = (stack, scope, key, value)    => via("setFlag",   { stack: stack.id, scope, key, value });
 export const unsetStackFlag = (stack, scope, key)           => via("unsetFlag", { stack: stack.id, scope, key });
 export const resetStackFlag = (stack, scope, key, value)    => via("resetFlag", { stack: stack.id, scope, key, value });

@@ -115,10 +115,18 @@ export async function installContent({ force = false } = {}) {
   const { default: scenes } = await import("./data/scenes.json", { with: { type: "json" } });
   for (const s of scenes) {
     const role = s._role;
-    if (game.scenes.find(x => x.flags?.[MOD]?.role === role)) continue;
-    const data = foundry.utils.duplicate(s);
+    const managed = game.scenes.find(x => x.flags?.[MOD]?.role === role);
+    if (managed) {
+      // scenes created by 1.2.0 on Foundry 14 came out without their background: put it back
+      const level = managed.levels?.contents[0];
+      if (level && !level.background?.src) { await level.update({ background: s.background }); done.push(t(`scenes.${role}`)); }
+      continue;
+    }
+    const data = foundry.utils.deepClone(s);
     delete data._role;
     data.name = t(`scenes.${role}`);
+    // Foundry 14 keeps the background on the scene's levels; a top-level background is ignored there
+    if (game.release.generation >= 14) { data.levels = [{ name: data.name, background: data.background }]; delete data.background; }
     data.flags = { ...(data.flags ?? {}), [MOD]: { role } };
     for (const tl of data.tiles ?? []) {
       const actions = tl.flags?.["monks-active-tiles"]?.actions ?? [];

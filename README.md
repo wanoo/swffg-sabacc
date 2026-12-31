@@ -3,7 +3,7 @@
 *[Version française plus bas](#-version-française)*
 
 Two complete Sabacc card games and a set of interactive crafting workshops for the
-[Star Wars FFG](https://foundryvtt.com/packages/starwarsffg) system on Foundry VTT (v12/v13).
+[Star Wars FFG](https://foundryvtt.com/packages/starwarsffg) system on Foundry VTT (v13/v14).
 Fully bilingual **English / French** — content installs in your world's language.
 
 ## 🎴 Corellian Spike Sabacc
@@ -49,7 +49,7 @@ Fully bilingual **English / French** — content installs in your world's langua
 # 🇫🇷 Version française
 
 Deux jeux de Sabacc complets et des ateliers d'artisanat interactifs pour le système
-[Star Wars FFG](https://foundryvtt.com/packages/starwarsffg) sur Foundry VTT (v12/v13).
+[Star Wars FFG](https://foundryvtt.com/packages/starwarsffg) sur Foundry VTT (v13/v14).
 Entièrement bilingue **français / anglais** — le contenu s'installe dans la langue du monde.
 
 ## 🎴 Sabacc (Spike de Corellia)

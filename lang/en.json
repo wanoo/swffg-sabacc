@@ -90,13 +90,13 @@
    }
   },
   "install": {
-   "title": "Sabacc & Workshops — Setup",
+   "title": "Sabacc — Setup",
    "prompt": "Install the module content (macros, Sabacc decks, rules journals, scenes) into this world?",
-   "promptHint": "You can reinstall at any time from Configure Settings → Sabacc & Workshops.",
+   "promptHint": "You can reinstall at any time from Configure Settings → Sabacc — Star Wars FFG.",
    "yes": "Install",
    "later": "Later",
    "gmOnly": "Only the GM can install the content.",
-   "done": "Sabacc & Workshops: {n} items installed."
+   "done": "Sabacc: {n} items installed."
   },
   "folders": {
    "sabacc": "🎰 Sabacc",

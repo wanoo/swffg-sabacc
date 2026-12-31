@@ -90,13 +90,13 @@
    }
   },
   "install": {
-   "title": "Sabacc & Ateliers — Installation",
+   "title": "Sabacc — Installation",
    "prompt": "Installer le contenu du module (macros, paquets de Sabacc, journaux de règles, scènes) dans ce monde ?",
-   "promptHint": "Réinstallable à tout moment via Configuration des options → Sabacc & Workshops.",
+   "promptHint": "Réinstallable à tout moment via Configuration des options → Sabacc — Star Wars FFG.",
    "yes": "Installer",
    "later": "Plus tard",
    "gmOnly": "Seul le MJ peut installer le contenu.",
-   "done": "Sabacc & Ateliers : {n} éléments installés."
+   "done": "Sabacc : {n} éléments installés."
   },
   "folders": {
    "sabacc": "🎰 Sabacc",
