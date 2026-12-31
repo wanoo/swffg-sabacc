@@ -1,15 +1,11 @@
 // Corellian Spike — player hand window: draw / swap / discard / stand / junk (one action per turn).
-import { MOD, t } from "../util.mjs";
+import { MOD, t, openDialog } from "../util.mjs";
+import { say, ownerName, spikeTable } from "./spike-common.mjs";
 import { passCards, drawCards, resetStackFlag } from "../net.mjs";
 
 export default async function run(scope = {}) {
-  const deck = game.cards.find(c=>c.flags?.[MOD]?.role==="spike-deck");
-  const discard = game.cards.find(c=>c.flags?.[MOD]?.role==="spike-discard");
-  const hands = game.cards.filter(c=>c.flags?.[MOD]?.role==="spike-hand");
-  if(!deck || !discard){ ui.notifications.error(t("spike.warn.noTable")); return; }
-  const CARD = (inner)=>`<div style="border:1px solid #c9a54a88;border-radius:8px;padding:8px 10px;font-size:13px;background:linear-gradient(160deg,#141a28,#0a0e16);color:#e8e2d0">${inner}</div>`;
-  const say = (inner)=>ChatMessage.create({speaker:{alias:t("spike.chat.alias")}, content:CARD(inner)});
-  const ownerName = h => { const uid=h.getFlag(MOD,"userId"); return String(uid).startsWith("npc:") ? String(uid).split(":")[1] : (game.users.get(uid)?.name ?? h.name); };
+  const T = spikeTable(); if (!T) return;
+  const { deck, discard, hands } = T;
   function evalHand(cs){
     const vals = cs.map(c=>c.value ?? 0);
     const sum = vals.reduce((a,b)=>a+b,0);
@@ -25,15 +21,15 @@ export default async function run(scope = {}) {
   if(game.user.isGM){
     const playable = hands.filter(h=>{ const u=h.getFlag(MOD,"userId"); return u===game.user.id || String(u).startsWith("npc:") || game.users.get(u)?.isGM; });
     if(playable.length>1){
-      my = await new Promise(res=>new Dialog({ title:t("spike.myHand.pickTitle"),
+      my = await new Promise(res=>openDialog({ title:t("spike.myHand.pickTitle"),
         content:`<p style="text-align:center;font-size:12px;opacity:.8">${t("spike.myHand.pickHint")}</p>`,
         buttons:Object.fromEntries(playable.map((h,i)=>[`b${i}`,{label:ownerName(h),callback:()=>res(h)}])),
-        close:()=>res(null)}).render(true));
+        close:()=>res(null)}));
       if(!my) return;
     } else if(!my) my = playable[0] ?? null;
   }
   if(!my){ ui.notifications.warn(t("spike.myHand.noHand")); return; }
-  const me = ()=>game.user.name;
+  const me = ()=>ownerName(my);
   const topDiscard = ()=>discard.cards.contents.sort((a,b)=>b.sort-a.sort)[0];
   const selId = (html)=>html[0].querySelector('input[name="selc"]:checked')?.value;
 
@@ -49,7 +45,7 @@ export default async function run(scope = {}) {
       ${cs.length?`<div style="text-align:center;font-size:12px;opacity:.75">${cs.map(c=>c.suit==="sylop"?t("spike.card.sylopShort"):(c.value>0?"+":"")+c.value).join(" ")} = <b>${e.sum>0?"+":""}${e.sum}</b></div>`:""}
       <div style="text-align:center;font-size:12px;opacity:.8">${t("spike.myHand.topDiscard",{card:top?top.name:"—"})}</div>
       <hr><div style="font-size:11px;opacity:.7">${t("spike.myHand.hint")}</div></div>`;
-    new Dialog({ title:t("spike.myHand.title",{name:ownerName(my)}), content, buttons:{
+    openDialog({ title:t("spike.myHand.title",{name:ownerName(my)}), content, buttons:{
       draw:{ icon:'<i class="fas fa-plus"></i>', label:t("spike.myHand.draw"), callback: async ()=>{
         if(!deck.availableCards.length){ ui.notifications.warn(t("spike.myHand.deckEmpty")); return show(); }
         const uid = my.getFlag(MOD,"userId");
@@ -85,7 +81,7 @@ export default async function run(scope = {}) {
         if(ids.length) await passCards(my, discard, ids);
         say(t("spike.chat.junk",{name:me()}));
       }},
-    }, default:"draw" }, {width:520}).render(true);
+    }, default:"draw" }, {width:520});
   }
   show();
 }

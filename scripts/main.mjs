@@ -1,5 +1,5 @@
-/** Sabacc & Workshops — entry point. Exposes the API and offers first-run content install. */
-import { MOD, t } from "./util.mjs";
+/** Sabacc — entry point. Exposes the API and offers first-run content install. */
+import { MOD, t, openDialog } from "./util.mjs";
 import { installContent } from "./installer.mjs";
 import { registerNet } from "./net.mjs";
 
@@ -22,7 +22,7 @@ Hooks.once("init", () => {
   game.settings.registerMenu(MOD, "installMenu", {
     name: "SBWK.settings.install.name", label: "SBWK.settings.install.label",
     hint: "SBWK.settings.install.hint", icon: "fas fa-box-open", restricted: true,
-    type: class extends FormApplication {
+    type: class extends foundry.applications.api.ApplicationV2 {
       async render() { installContent({ force: true }); return this; }
     },
   });
@@ -42,7 +42,7 @@ Hooks.once("ready", async () => {
   };
   // First-run install offer (GM only)
   if (game.user.isGM && game.settings.get(MOD, "installedVersion") === "") {
-    new Dialog({
+    openDialog({
       title: t("install.title"),
       content: `<p>${t("install.prompt")}</p><p style="font-size:12px;opacity:.8">${t("install.promptHint")}</p>`,
       buttons: {
@@ -51,6 +51,6 @@ Hooks.once("ready", async () => {
           callback: () => game.settings.set(MOD, "installedVersion", "declined") },
       },
       default: "yes",
-    }).render(true);
+    });
   }
 });

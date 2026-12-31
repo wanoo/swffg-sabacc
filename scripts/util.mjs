@@ -41,11 +41,21 @@ export async function resetFlag(doc, scope, key, value) {
   return doc.setFlag(scope, key, value);
 }
 
-/** Auto-height for Dialog v1 once images load ("this" is NOT bound in options.render). */
-export function autoHeight(html) {
-  const el = html[0]?.closest?.(".app");
-  const app = el ? ui.windows[el.dataset.appid] : null;
-  if (!app) return;
-  el.querySelectorAll("img").forEach(i => i.addEventListener("load", () => app.setPosition({ height: "auto" })));
-  app.setPosition({ height: "auto" });
+/** Open a dialog (DialogV2). Call sites keep the Dialog v1 shape: buttons {action: {icon, label,
+ *  callback(html)}}, default, render(html), close() — `html` is [element], so `html[0].querySelector()` works. */
+export function openDialog({ title, content = "", buttons, default: def, render, close }, { width } = {}) {
+  // a <div> is taken as-is; a string would go through cleanHTML, and our forms rely on data-* attributes
+  const body = document.createElement("div");
+  body.innerHTML = content;
+  const dialog = new foundry.applications.api.DialogV2({
+    window: { title }, position: { width }, content: body,
+    buttons: Object.entries(buttons).map(([action, b]) => ({ action, label: b.label, default: action === def,
+      icon: b.icon?.match(/class="([^"]+)"/)?.[1] ?? b.icon,   // v1 icons were <i> markup, v2 wants the class
+      // not awaited: like Dialog v1 the window closes at once, so a slow action cannot be clicked twice
+      callback: (_event, _button, dlg) => { b.callback?.([dlg.element]); } })),
+  });
+  if (render) dialog.addEventListener("render", () => render([dialog.element]));
+  if (close) dialog.addEventListener("close", () => close());
+  dialog.render({ force: true });
+  return dialog;
 }
